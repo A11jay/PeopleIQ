@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAC PeopleIQ – My Development</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CC0000;--red-light:#f9e6e6;--red-mid:#e8b0b0;--charcoal:#2D3748;--charcoal2:#4A5568;--charcoal3:#718096;--bg:#F7F8FA;--white:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E0;--green:#276749;--green2:#38A169;--green-bg:#F0FFF4;--amber:#B7791F;--amber2:#D69E2E;--amber-bg:#FFFBEB;--blue:#2B6CB0;--blue-bg:#EBF8FF;--purple:#6B46C1;--purple-bg:#FAF5FF;--teal:#0D9488;--teal-bg:#F0FDFA;--shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);}
+/* Level colour scheme: Expert=Green, Advanced=Teal, Consultant=Blue, Basic/Associate=Amber, Foundational=Grey */
+--lv5-color:var(--green);--lv5-bg:var(--green-bg);--lv5-bar:#38A169;
+--lv4-color:var(--teal);--lv4-bg:var(--teal-bg);--lv4-bar:#0D9488;
+--lv3-color:var(--blue);--lv3-bg:var(--blue-bg);--lv3-bar:#2B6CB0;
+--lv2-color:var(--amber);--lv2-bg:var(--amber-bg);--lv2-bar:#D69E2E;
+--lv1-color:var(--charcoal3);--lv1-bg:#F8FAFC;--lv1-bar:#A0AEC0;
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--charcoal);min-height:100vh;font-size:14px;}
+.topnav{background:var(--white);border-bottom:2px solid var(--red);padding:0 28px;display:flex;align-items:center;height:58px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-md);}
+.nav-brand{display:flex;flex-direction:column;line-height:1.1;margin-right:36px;flex-shrink:0;}
+.nav-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--charcoal);}
+.nav-brand-name span{color:var(--red);}
+.nav-brand-sub{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--charcoal3);}
+.nav-divider{width:1px;height:32px;background:var(--border2);margin-right:28px;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;}
+.nav-link{padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;color:var(--charcoal3);cursor:pointer;transition:all 0.15s;text-decoration:none;display:inline-block;}
+.nav-link:hover{color:var(--charcoal);background:var(--bg);}
+.nav-link.active{color:var(--red);background:var(--red-light);}
+.nav-right{display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.coe-logo-wrap{display:flex;align-items:center;padding:4px 10px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);}
+.coe-logo-wrap img{height:22px;width:auto;}
+.nav-user{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:6px;}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.user-name{font-size:13px;font-weight:600;color:var(--charcoal);}
+.user-role{font-size:11px;color:var(--charcoal3);}
+.subnav{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;height:40px;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--charcoal3);}
+.breadcrumb a{color:var(--charcoal3);text-decoration:none;}
+.breadcrumb a:hover{color:var(--red);}
+.breadcrumb strong{color:var(--charcoal);}
+.sub-tabs{display:flex;gap:0;margin-left:32px;}
+.sub-tab{padding:0 18px;height:40px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--charcoal3);text-decoration:none;border-bottom:2px solid transparent;transition:all 0.15s;}
+.sub-tab:hover{color:var(--charcoal);}
+.sub-tab.active{color:var(--red);border-bottom-color:var(--red);}
+.fy-badge{margin-left:auto;background:var(--charcoal);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.main-wrap{max-width:1280px;margin:0 auto;padding:24px 28px;}
+.page-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--charcoal);margin-bottom:3px;}
+.page-title span{color:var(--red);}
+.page-subtitle{font-size:13px;color:var(--charcoal3);margin-bottom:18px;}
+/* Legend bar */
+.level-legend{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.ll-item{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid transparent;}
+.ll-dot{width:10px;height:10px;border-radius:50%;}
+.ll-5{background:var(--green-bg);color:var(--green);border-color:#9AE6B4;}
+.ll-4{background:var(--teal-bg);color:var(--teal);border-color:#5EEAD4;}
+.ll-3{background:var(--blue-bg);color:var(--blue);border-color:#90CDF4;}
+.ll-2{background:var(--amber-bg);color:var(--amber);border-color:#F6E05E;}
+.ll-1{background:#F8FAFC;color:var(--charcoal3);border-color:var(--border2);}
+/* Grid */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.full-width{margin-bottom:18px;}
+.section-card{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;}
+.section-head{padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--charcoal);}
+.section-title span{color:var(--red);}
+.section-body{padding:16px 20px;}
+/* Certs */
+.cert-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.cert-item:last-child{border-bottom:none;}
+.cert-badge{width:40px;height:40px;border-radius:8px;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cert-title{font-size:13px;font-weight:600;color:var(--charcoal);margin-bottom:3px;line-height:1.4;}
+.cert-meta{font-size:11px;color:var(--charcoal3);}
+.cert-type{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;text-transform:uppercase;margin-left:6px;}
+.ct-prof{background:var(--green-bg);color:var(--green);}
+.ct-assoc{background:var(--blue-bg);color:var(--blue);}
+.cs-accepted{display:inline-flex;align-items:center;gap:3px;background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;border-radius:20px;padding:2px 8px;font-size:10px;font-weight:700;margin-left:auto;flex-shrink:0;}
+/* Skills */
+.skill-group{margin-bottom:16px;}
+.skill-group:last-child{margin-bottom:0;}
+.skill-group-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+.skill-group-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.skill-group-count{font-size:11px;font-weight:600;margin-left:auto;}
+.skill-item{display:flex;align-items:center;gap:10px;padding:6px 0;}
+.skill-name{font-size:12px;color:var(--charcoal);flex:1;}
+.skill-bar-wrap{width:110px;height:6px;background:var(--border);border-radius:10px;overflow:hidden;flex-shrink:0;}
+.skill-bar{height:100%;border-radius:10px;}
+.skill-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;flex-shrink:0;min-width:90px;text-align:center;}
+/* Level-specific colours */
+.lv5 .skill-group-title{color:var(--green);}
+.lv5 .skill-group-count{color:var(--green);}
+.lv5 .skill-bar{background:var(--green2);width:100%;}
+.lv5 .skill-badge{background:var(--green-bg);color:var(--green);}
+.lv4 .skill-group-title{color:#0D9488;}
+.lv4 .skill-group-count{color:#0D9488;}
+.lv4 .skill-bar{background:#0D9488;width:80%;}
+.lv4 .skill-badge{background:var(--teal-bg);color:#0D9488;}
+.lv3 .skill-group-title{color:var(--blue);}
+.lv3 .skill-group-count{color:var(--blue);}
+.lv3 .skill-bar{background:var(--blue);width:60%;}
+.lv3 .skill-badge{background:var(--blue-bg);color:var(--blue);}
+.lv2 .skill-group-title{color:var(--amber);}
+.lv2 .skill-group-count{color:var(--amber);}
+.lv2 .skill-bar{background:var(--amber2);width:40%;}
+.lv2 .skill-badge{background:var(--amber-bg);color:var(--amber);}
+.lv1 .skill-group-title{color:var(--charcoal3);}
+.lv1 .skill-group-count{color:var(--charcoal3);}
+.lv1 .skill-bar{background:#A0AEC0;width:20%;}
+.lv1 .skill-badge{background:#F8FAFC;color:var(--charcoal3);}
+.footnote{padding:12px 16px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--charcoal2);border-radius:6px;font-size:12px;color:var(--charcoal3);display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-brand">
+    <div class="nav-brand-name">RAC <span>PeopleIQ</span></div>
+    <div class="nav-brand-sub">Resource Management Platform</div>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="nav-links">
+    <a class="nav-link active" href="ess.html">My Dashboard</a>
+    <a class="nav-link" href="manager.html">My Team</a>
+    <a class="nav-link" href="analytics.html">Analytics</a>
+    <a class="nav-link" href="admin.html">Admin</a>
+  </div>
+  <div class="nav-right">
+    <div class="coe-logo-wrap"><img src="RA_CoE_Logo.png" alt="RA CoE"></div>
+    <div class="nav-user">
+      <div class="user-avatar">SS</div>
+      <div>
+        <div class="user-name">Satish Subramanian</div>
+        <div class="user-role">Practice Head &middot; SF Practice &middot; Singapore</div>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="subnav">
+  <div class="breadcrumb"><a href="ess.html">Home</a> &rsaquo; <strong>My Dashboard</strong></div>
+  <div class="sub-tabs">
+    <a class="sub-tab" href="ess.html">My Capacity Dashboard</a>
+    <a class="sub-tab" href="projects.html">My Projects</a>
+    <a class="sub-tab active" href="skills.html">My Development</a>
+  </div>
+  
+</div>
+<div class="main-wrap">
+  <div class="page-title">My <span>Development</span></div>
+  <div class="page-subtitle">Certifications, skills and competency profile &middot; Satish Subramanian &middot; SG/RA27042</div>
+
+  <!-- LEVEL LEGEND -->
+  <div class="level-legend">
+    <span style="font-size:12px;font-weight:600;color:var(--charcoal3);align-self:center;">Competency Scale:</span>
+    <div class="ll-item ll-5"><div class="ll-dot" style="background:var(--green2)"></div>Expert (Level 5) &mdash; Highest</div>
+    <div class="ll-item ll-4"><div class="ll-dot" style="background:#0D9488"></div>Advanced (Level 4)</div>
+    <div class="ll-item ll-3"><div class="ll-dot" style="background:var(--blue)"></div>Consultant (Level 3)</div>
+    <div class="ll-item ll-2"><div class="ll-dot" style="background:var(--amber2)"></div>Basic / Associate (Level 2)</div>
+    <div class="ll-item ll-1"><div class="ll-dot" style="background:#A0AEC0"></div>Foundational (Level 1)</div>
+  </div>
+
+  <div class="two-col">
+    <!-- CERTIFICATIONS -->
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-title">My Certifications <span>&middot; 3 Accepted</span></div>
+      </div>
+      <div class="section-body">
+        <div class="cert-item">
+          <div class="cert-badge">&#127885;</div>
+          <div style="flex:1;">
+            <div class="cert-title">SAP SuccessFactors Learning Management<span class="cert-type ct-prof">Professional</span></div>
+            <div class="cert-meta">SF &ndash; Learning Management &middot; SAP &middot; Certified: 24 Jul 2017</div>
+          </div>
+          <span class="cs-accepted">&#10003; Accepted</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge">&#127885;</div>
+          <div style="flex:1;">
+            <div class="cert-title">SAP SuccessFactors Compensation<span class="cert-type ct-prof">Professional</span></div>
+            <div class="cert-meta">SF &ndash; Compensation &middot; SAP &middot; Certified: 01 Jan 2015</div>
+          </div>
+          <span class="cs-accepted">&#10003; Accepted</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge">&#127894;</div>
+          <div style="flex:1;">
+            <div class="cert-title">SAP SuccessFactors Variable Pay<span class="cert-type ct-assoc">Associate</span></div>
+            <div class="cert-meta">SF &ndash; Variable Pay &middot; SAP &middot; Certified: 02 Aug 2015</div>
+          </div>
+          <span class="cs-accepted">&#10003; Accepted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PMO & SOFT SKILLS -->
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-title">PMO &amp; Soft Skills <span>&middot; Expert &amp; Advanced</span></div>
+      </div>
+      <div class="section-body">
+        <div class="skill-group lv5">
+          <div class="skill-group-header">
+            <span class="skill-group-title">Expert (Level 5)</span>
+            <span class="skill-group-count">7 skills</span>
+          </div>
+          <div class="skill-item"><span class="skill-name">PMO &ndash; Anticipate Risk &amp; Plan</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Expert</span></div>
+          <div class="skill-item"><span class="skill-name">PMO &ndash; Problem Solving / Critical Thinking</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Expert</span></div>
+          <div class="skill-item"><span class="skill-name">PMO &ndash; Project Team Management</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Expert</span></div>
+          <div class="skill-item"><span class="skill-name">PMO &ndash; Stakeholders Management (Customer)</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Expert</span></div>
+          <div class="skill-item"><span class="skill-name">SS &ndash; Leadership / Delegation</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Expert</span></div>
+          <div class="skill-item"><span class="skill-name">SS &ndash; Accountability / Ownership</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Expert</span></div>
+          <div class="skill-item"><span class="skill-name">SS &ndash; Oral &amp; Written Communication</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Expert</span></div>
+        </div>
+        <div class="skill-group lv4">
+          <div class="skill-group-header">
+            <span class="skill-group-title">Advanced (Level 4)</span>
+            <span class="skill-group-count">3 skills</span>
+          </div>
+          <div class="skill-item"><span class="skill-name">PMO &ndash; Manage Project Profitability</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Advanced</span></div>
+          <div class="skill-item"><span class="skill-name">SS &ndash; Coaching / Mentoring</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Advanced</span></div>
+          <div class="skill-item"><span class="skill-name">SS &ndash; Negotiation</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Advanced</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL WIDTH: Functional Skills -->
+  <div class="full-width">
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-title">Functional Skills <span>&middot; SAP SuccessFactors &amp; Related</span></div>
+      </div>
+      <div class="section-body" style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px;">
+        <div>
+          <div class="skill-group lv3">
+            <div class="skill-group-header">
+              <span class="skill-group-title">Consultant (Level 3)</span>
+              <span class="skill-group-count">4 skills</span>
+            </div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; EC Core</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Consultant</span></div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; Performance Management</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Consultant</span></div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; Succession Management</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Consultant</span></div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; Variable Pay</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Consultant</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group lv1">
+            <div class="skill-group-header">
+              <span class="skill-group-title">Associate / Foundational (Level 1)</span>
+              <span class="skill-group-count">5 skills</span>
+            </div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; EC Benefits</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Associate</span></div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; EC Time Off</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Associate</span></div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; EC Timesheet</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Associate</span></div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; Onboarding &amp; Offboarding</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Associate</span></div>
+            <div class="skill-item"><span class="skill-name">SF &ndash; Integration Center</span><div class="skill-bar-wrap"><div class="skill-bar"></div></div><span class="skill-badge">Associate</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <span>&#128161;</span>
+    <span>Skills and certifications sourced from Rhombus (R1.0). Competency scale: <strong>Expert (L5)</strong> is the highest level &mdash; shown in Green. Advanced (L4) = Teal. Consultant (L3) = Blue. Basic/Associate (L2) = Amber. Foundational (L1) = Grey. Certifications approved by the CoE Director and verified via Credly badges.</span>
+  </div>
+</div>
+</body>
+</html>

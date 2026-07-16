@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAC PeopleIQ – Search Talent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── App shell ────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+
+/* ── Design tokens ───────────────────────── */
+:root {
+  --brand-blue: #3B3B98; --brand-blue-light: #EEF2FF; --brand-blue-mid: #C7D2FE; --brand-blue-dark: #1E1B4B; --brand-red: #CC0000;
+  --bg: #F8FAFC; --surface: #FFFFFF; --border: #E2E8F0; --border-light: #F1F5F9;
+  --text-primary: #1E293B; --text-secondary: #64748B; --text-muted: #94A3B8; --text-link: #3B3B98;
+  --green: #16A34A; --green-bg: #F0FDF4; --green-border: #BBF7D0;
+  --amber: #D97706; --amber-bg: #FFFBEB; --amber-border: #FDE68A;
+  --red: #DC2626; --red-bg: #FEF2F2; --red-border: #FECACA;
+  --purple: #7C3AED; --purple-bg: #F5F3FF; --purple-border: #DDD6FE;
+  --white: #FFFFFF; --charcoal: #1E293B; --charcoal2: #64748B; --charcoal3: #94A3B8; --border2: #E2E8F0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* ── Base ─────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;}
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; color: #1E293B; background: #F8FAFC; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; margin: 0; padding: 0; }
+
+/* ── Sidebar ──────────────────────────────── */
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; min-height: 100vh; height: 100vh; position: sticky; top: 0; background: #FFFFFF; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; z-index: 200; }
+.sb-brand { padding: 18px 16px 14px; border-bottom: 1px solid #F1F5F9; }
+.sb-logo-text { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #1E1B4B; letter-spacing: -0.2px; }
+.sb-logo-text span { color: #CC0000; }
+.sb-tagline { font-size: 9px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; color: #94A3B8; margin-top: 2px; }
+.sb-user { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #F1F5F9; }
+.sb-avatar { width: 28px; height: 28px; border-radius: 50%; background: #3B3B98; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #FFFFFF; flex-shrink: 0; }
+.sb-username { font-size: 12px; font-weight: 500; color: #1E293B; line-height: 1.3; }
+.sb-userrole { font-size: 10px; color: #94A3B8; margin-top: 1px; }
+.sb-nav { flex: 1; padding: 8px 0; overflow-y: auto; }
+.sb-section { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #64748B; padding: 14px 16px 4px; }
+.sb-link { display: flex; align-items: center; gap: 9px; padding: 7px 12px; margin: 1px 8px; font-size: 13px; font-weight: 400; color: #1E293B; text-decoration: none; border-radius: 6px; border-left: none; transition: all 0.12s ease; }
+.sb-link:hover { background: #F1F5F9; color: #1E293B; }
+.sb-link.active { background: #EEF2FF; color: #3B3B98; font-weight: 500; }
+.sb-link svg { flex-shrink: 0; width: 16px; height: 16px; }
+.sb-icon { display: none; }
+.sb-bottom { margin-top: auto; padding: 12px 16px; border-top: 1px solid #F1F5F9; display: flex; flex-direction: column; gap: 8px; }
+.sb-bottom-row { display: flex; align-items: center; justify-content: center; }
+.sb-fy { font-size: 11px; font-weight: 500; color: #94A3B8; }
+.sb-logo-img { height: 32px; opacity: 1; filter: none; object-fit: contain; }
+.sb-logout { display: flex; align-items: center; gap: 9px; padding: 6px 4px; font-size: 12px; font-weight: 400; color: #64748B; text-decoration: none; border-radius: 6px; transition: all 0.12s ease; cursor: pointer; width: 100%; background: none; border: none; font-family: 'Inter', sans-serif; }
+.sb-logout:hover { color: #DC2626; background: #FEF2F2; }
+.main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.topbar { height: 46px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; flex-shrink: 0; }
+.topbar-left { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.tb-home { color: #94A3B8; font-weight: 400; } .tb-sep { color: #94A3B8; } .tb-page { color: #1E293B; font-weight: 500; }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.tb-sync { font-size: 11px; color: #94A3B8; }
+.tb-avatar { width: 28px; height: 28px; border-radius: 50%; background: #3B3B98; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: #FFFFFF; }
+.main-content { flex: 1; overflow-y: auto; padding: 24px 28px; }
+.subnav, .sub-nav, [class*="subnav"], [class*="sub-nav"] { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; position: sticky !important; top: 46px !important; z-index: 99 !important; display: flex; align-items: center; padding: 0 24px; overflow-x: auto; white-space: nowrap; }
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #94A3B8; flex-shrink: 0; }
+.breadcrumb a { color: #94A3B8; text-decoration: none; } .breadcrumb a:hover { color: #3B3B98; } .breadcrumb strong { color: #1E293B; }
+.sub-tabs { display: flex; margin-left: 32px; flex: 1; flex-wrap: nowrap; }
+.sub-tab { padding: 0 18px; height: 40px; display: flex; align-items: center; font-size: 13px; font-weight: 400; color: #64748B; text-decoration: none; border-bottom: 2px solid transparent; transition: all 0.15s; flex-shrink: 0; }
+.sub-tab:hover { color: #1E293B; } .sub-tab.active { color: #3B3B98; border-bottom-color: #3B3B98; font-weight: 500; }
+.fy-badge { margin-left: auto; background: #EEF2FF; color: #3B3B98; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid #BFDBFE; flex-shrink: 0; }
+
+/* ── Page layout ──────────────────────────── */
+.main-wrap{max-width:1280px;margin:0 auto;}
+.page-title{font-family:'Inter',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.3px;color:#1E293B;margin-bottom:3px;}
+.page-title span{color:#1E293B;}
+.page-subtitle{font-size:12px;font-weight:400;color:#94A3B8;margin-bottom:18px;}
+.section-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:#94A3B8;margin-bottom:10px;}
+.stat-val{font-family:'Inter',sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.5px;line-height:1;margin-bottom:4px;}
+.section-title{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1E293B;}
+.section-title span{color:#94A3B8;font-weight:400;}
+thead th{font-size:11px;font-weight:500;color:#94A3B8;}
+
+/* ── Search panel ─────────────────────────── */
+.search-panel{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:20px;margin-bottom:22px;}
+.search-title{font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:var(--charcoal);margin-bottom:14px;}
+.search-title span{color:#94A3B8;font-weight:400;}
+.search-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
+.field-label{font-size:11px;font-weight:600;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:5px;}
+.field-input{width:100%;padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;font-family:'Inter',sans-serif;color:var(--charcoal);background:var(--white);}
+.field-input:focus{outline:none;border-color:var(--brand-blue);}
+.field-input[required]{border-left:3px solid var(--brand-blue);}
+.search-actions{display:flex;gap:10px;align-items:center;}
+.btn-search{padding:9px 24px;background:#3B3B98;color:white;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;}
+.btn-clear{padding:9px 16px;background:var(--white);color:var(--charcoal3);border:1px solid var(--border2);border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;}
+.access-note{font-size:12px;font-style:italic;margin-left:auto;}
+.section-card{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);}
+table{width:100%;border-collapse:collapse;}
+thead th{text-align:left;padding:10px 14px;font-size:11px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:#94A3B8;background:var(--bg);border-bottom:1px solid var(--border);}
+tbody tr{border-bottom:1px solid var(--border);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#fafbfc;}
+tbody td{padding:12px 14px;vertical-align:middle;}
+.emp-link{font-weight:600;color:var(--brand-blue);text-decoration:underline dotted;cursor:pointer;font-size:13px;}
+.emp-plain{font-weight:600;color:var(--charcoal);font-size:13px;}
+.match-wrap{display:flex;align-items:center;gap:8px;}
+.match-num{font-family:'Inter',sans-serif;font-size:15px;font-weight:600;width:36px;text-align:right;flex-shrink:0;}
+.mn-high{color:var(--green);}.mn-med{color:var(--amber);}.mn-low{color:var(--red);}
+.match-bar-bg{flex:1;height:5px;background:var(--border);border-radius:10px;overflow:hidden;}
+.match-bar-fill{height:100%;border-radius:10px;}
+.mb-high{background:var(--green);}.mb-med{background:var(--amber);}.mb-low{background:var(--red);}
+.footnote{padding:12px 16px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--charcoal2);border-radius:6px;font-size:12px;color:var(--charcoal3);display:flex;align-items:flex-start;gap:8px;line-height:1.6;margin-top:4px;}
+.panel{display:none;}.panel.active{display:block;}
+
+/* ── Role switch ──────────────────────────── */
+.role-switch{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--charcoal3);}
+.role-btn{padding:4px 12px;border-radius:20px;border:1px solid var(--border2);background:var(--white);font-size:12px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;color:var(--charcoal3);}
+.role-btn.active{background:#3B3B98;color:white;border-color:#3B3B98;}
+.user-menu { position: relative; }
+.user-trigger { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 5px 8px; border-radius: 8px; transition: background 0.12s ease; border: 1px solid transparent; }
+.user-trigger:hover { background: #F8FAFC; border-color: #E2E8F0; }
+.user-avatar { width: 30px; height: 30px; border-radius: 50%; background: #3B3B98; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #FFFFFF; flex-shrink: 0; }
+.user-info { display: flex; flex-direction: column; align-items: flex-start; }
+.user-name { font-size: 12px; font-weight: 500; color: #1E293B; line-height: 1.2; }
+.user-role { font-size: 10px; color: #94A3B8; line-height: 1.2; }
+.chevron-icon { color: #94A3B8; flex-shrink: 0; transition: transform 0.15s ease; }
+.user-menu.open .chevron-icon { transform: rotate(180deg); }
+.user-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 220px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04); z-index: 500; overflow: hidden; }
+.user-menu.open .user-dropdown { display: block; }
+.dropdown-header { padding: 14px 16px 12px; background: #F8FAFC; border-bottom: 1px solid #F1F5F9; }
+.dropdown-name { font-size: 13px; font-weight: 600; color: #1E293B; margin-bottom: 2px; }
+.dropdown-email { font-size: 11px; color: #64748B; margin-bottom: 8px; }
+.dropdown-role-badge { display: inline-block; font-size: 10px; font-weight: 500; background: #EEF2FF; color: #3B3B98; border: 1px solid #BFDBFE; border-radius: 4px; padding: 2px 8px; }
+.dropdown-divider { height: 1px; background: #F1F5F9; margin: 4px 0; }
+.dropdown-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-size: 13px; font-weight: 400; color: #64748B; text-decoration: none; transition: background 0.1s ease; cursor: pointer; }
+.dropdown-item:hover { background: #F8FAFC; color: #1E293B; }
+.dropdown-signout { color: #DC2626; }
+.dropdown-signout:hover { background: #FEF2F2; color: #DC2626; }
+.page-footer { display: flex; align-items: center; gap: 8px; padding: 16px 28px; font-size: 11px; color: #CBD5E0; border-top: 1px solid #F1F5F9; background: #FFFFFF; flex-shrink: 0; }
+.footer-divider { color: #E2E8F0; }
+
+/* ── Clickable cursors ───────────────────────── */
+.subnav-tab, .subnav a, [class*="subnav"] a,
+[class*="tab"], .project-link, .sb-link,
+.user-trigger, .dropdown-item, .back-link,
+.google-btn, [onclick], a { cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sb-brand"><div class="sb-logo-text">RAC <span>PeopleIQ</span></div><div class="sb-tagline">Resource Management Platform</div></div>
+      <nav class="sb-nav">
+        <div class="sb-section">My Workspace</div>
+        <a class="sb-link" href="ess.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>My Dashboard</a>
+        <a class="sb-link" href="manager.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11c1.657 0 3-1.343 3-3s-1.343-3-3-3"/><path d="M19 17c1 .5 2 1.5 2 3H3c0-1.5 1-2.5 2-3"/><circle cx="9" cy="8" r="3"/><path d="M3 19c0-1.5 1-2.5 2-3h8c1 .5 2 1.5 2 3"/></svg>My Team</a>
+        <a class="sb-link" href="my-projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>My Projects</a>
+        <div class="sb-section">Operations</div>
+        <a class="sb-link active" href="search-talent.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Search Talent</a>
+        <a class="sb-link" href="demand-pipeline.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 2 2 4-4"/></svg>Demand &amp; Pipeline</a>
+        <a class="sb-link" href="hiring.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>Hiring</a>
+            <style>
+      .sb-submenu { display: none; flex-direction: column; padding: 4px 12px 8px 32px; }
+      .sb-submenu.open { display: flex; }
+      .sb-sublink { font-size: 12px; color: #64748B; text-decoration: none; padding: 6px 12px; border-radius: 6px; margin-bottom: 2px; transition: all 0.15s; display: block; }
+      .sb-sublink:hover { color: #1E293B; background: #F8FAFC; }
+      .sb-sublink.active { color: #3B3B98; font-weight: 500; background: #EEF2FF; }
+      .sb-link.has-submenu { cursor: pointer; }
+    </style>
+    <div class="sb-section">Admin</div>
+    <div class="sb-link has-submenu" onclick="toggleSidebarMenu(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Admin Central
+      <svg class="sb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: auto; transition: transform 0.2s;"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="sb-submenu">
+      <a class="sb-sublink" id="sb-tab-tmpl" href="admin-central.html?tab=tmpl">Template Setup</a>
+      <a class="sb-sublink" id="sb-tab-projmaster" href="admin-central.html?tab=projmaster">Project Master</a>
+      <a class="sb-sublink" id="sb-tab-orgchart" href="admin-central.html?tab=orgchart">Org Chart</a>
+      <a class="sb-sublink" id="sb-tab-demand" href="admin-central.html?tab=demand">Demand Management</a>
+      <a class="sb-sublink" id="sb-tab-resign" href="admin-central.html?tab=resign">Resignation Management</a>
+      <a class="sb-sublink" id="sb-tab-budget" href="admin-central.html?tab=budget">Resource Budgeting</a>
+      <a class="sb-sublink" id="sb-tab-bench" href="admin-central.html?tab=bench">Resource Utilisation</a>
+      <a class="sb-sublink" id="sb-tab-overalloc" href="admin-central.html?tab=overalloc">Overallocation</a>
+    </div>
+    <script>
+      function toggleSidebarMenu(el) {
+         const submenu = el.nextElementSibling;
+         const chevron = el.querySelector('.sb-chevron');
+         if (submenu.classList.contains('open')) {
+             submenu.classList.remove('open');
+             if (chevron) chevron.style.transform = 'rotate(0deg)';
+         } else {
+             submenu.classList.add('open');
+             if (chevron) chevron.style.transform = 'rotate(180deg)';
+         }
+      }
+      
+      // Auto-open if we are in admin-central
+      window.addEventListener('DOMContentLoaded', () => {
+         if (window.location.pathname.includes('admin-central.html')) {
+             const sub = document.querySelector('.sb-submenu');
+             if (sub) {
+                 sub.classList.add('open');
+                 const chev = document.querySelector('.sb-chevron');
+                 if (chev) chev.style.transform = 'rotate(180deg)';
+             }
+         }
+      });
+    </script>
+        <a class="sb-link" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</a>
+        <a class="sb-link" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Reports</a>
+      </nav>
+      <div class="sb-bottom">
+        <div class="sb-bottom-row">
+          
+          <img src="RA_CoE_Logo.png" alt="RA CoE" class="sb-logo-img">
+        </div>
+      </div>
+    </aside>
+    <div class="main-area">
+      <div class="topbar">
+  <div class="topbar-left">
+    <span class="tb-page">Search Talent</span>
+  </div>
+  <div class="topbar-right">
+    <span class="tb-sync">Last sync: 1:02 AM SGT</span>
+    <div class="user-menu" id="userMenu">
+      <div class="user-trigger" onclick="toggleUserMenu()">
+        <div class="user-avatar">SS</div>
+        <div class="user-info">
+          <div class="user-name">Satish Subramanian</div>
+          <div class="user-role">Practice Head · SG</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-icon"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-name">Satish Subramanian</div>
+          <div class="dropdown-email">satish.s@rollingarrays.com</div>
+          <div class="dropdown-role-badge">Practice Head</div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item" href="#">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          My Profile
+        </a>
+        <a class="dropdown-item" href="#">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item dropdown-signout" href="login.html" onclick="return confirm('Sign out of PeopleIQ?')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="subnav">
+        <div class="role-switch">
+          <span>View as:</span>
+          <button class="role-btn active" onclick="switchRole('pmo',this)">PM / CSM View</button>
+          <button class="role-btn" onclick="switchRole('rm',this)">RAC Central RM / Mgmt View</button>
+        </div>
+        
+      </div>
+      <div class="main-content">
+        <div class="main-wrap">
+          <div class="page-title">Search Talent</div>
+          <div class="page-subtitle">Find available consultants based on project needs · </div>
+
+          <!-- PMO VIEW -->
+          <div class="panel active" id="panel-pmo">
+            <div class="search-panel">
+              <div class="search-title">Search Criteria <span>· PM / CSM Access</span></div>
+              <div style="background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:6px;padding:8px 14px;margin-bottom:14px;font-size:12px;color:var(--amber)"> You must select your <strong>Project Code</strong> first. Search is restricted to your assigned projects. To allocate talent, raise a request through RAC Central Resource Management Team.</div>
+              <div class="search-grid">
+                <div><div class="field-label">Project Code <span style="color:var(--brand-blue)">*</span></div><select class="field-input" required><option value="">— Select your project —</option><option>ACC_AStar_SF_Impl — ASTAR</option><option>ACC_Mindef_SF_T&M1 — ASTAR/Mindef</option><option>AStar_SF_T&M2 — ASTAR LMS</option><option>ProjectRAY — Internal RAC</option></select></div>
+                <div><div class="field-label">Resource Location</div><select class="field-input"><option>Any Location</option><option>Singapore</option><option>India</option><option>Malaysia</option></select></div>
+                <div><div class="field-label">Job Position</div><select class="field-input"><option>Any Position</option><option>Senior Consultant</option><option>Consultant</option><option>Associate Consultant</option><option>Lead Consultant</option><option>Team Lead</option></select></div>
+                <div><div class="field-label">Months Needed</div><select class="field-input" multiple style="height:80px"><option>May 2026</option><option>Jun 2026</option><option>Jul 2026</option><option>Aug 2026</option><option>Sep 2026</option><option>Oct 2026</option><option>Nov 2026</option><option>Dec 2026</option></select></div>
+                <div><div class="field-label">Days Required / Month</div><input class="field-input" type="number" placeholder="e.g. 22"></div>
+              </div>
+              <div class="search-actions"><button class="btn-search">Search</button><button class="btn-clear">Clear</button><span class="access-note" style="color:var(--amber)">ℹ Results show name, RM, location, position and match % only</span></div>
+            </div>
+            <div class="section-card">
+              <div class="section-head"><div class="section-title">Search Results <span>· 5 Matches Found · ACC_AStar_SF_Impl</span></div></div>
+              <table>
+                <thead><tr><th>User ID</th><th>Employee Name</th><th>Reporting Manager</th><th>Location</th><th>Job Position</th><th>% Match</th></tr></thead>
+                <tbody>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27279</span></td><td><span class="emp-plain">Tripurari Tiwari</span></td><td style="font-size:13px">Satish Subramanian</td><td>India</td><td>Senior Consultant</td><td><div class="match-wrap"><span class="match-num mn-high">91%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:91%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">SG/RA27174</span></td><td><span class="emp-plain">William Tham Tat Loon</span></td><td style="font-size:13px">Satish Subramanian</td><td>Singapore</td><td>Senior Consultant</td><td><div class="match-wrap"><span class="match-num mn-high">84%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:84%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27394</span></td><td><span class="emp-plain">Abhay Awale</span></td><td style="font-size:13px">Satish Subramanian</td><td>India</td><td>Senior Consultant</td><td><div class="match-wrap"><span class="match-num mn-high">78%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:84%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">SG/RAT27003</span></td><td><span class="emp-plain">Neil Chandy</span></td><td style="font-size:13px">Satish Subramanian</td><td>Singapore</td><td>Senior Consultant</td><td><div class="match-wrap"><span class="match-num mn-med">65%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:65%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27371</span></td><td><span class="emp-plain">Utsav Sen</span></td><td style="font-size:13px">Satish Subramanian</td><td>India</td><td>Team Lead</td><td><div class="match-wrap"><span class="match-num mn-med">58%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:58%"></div></div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="footnote"><span></span><span>Results restricted to your project scope. Names are not clickable — contact the Reporting Manager or RAC Central RM Team to explore allocation. % Match based on skill alignment, role fit and availability window overlap.</span></div>
+          </div>
+
+          <!-- RAC CENTRAL RM VIEW -->
+          <div class="panel" id="panel-rm">
+            <div class="search-panel">
+              <div class="search-title">Search Criteria <span>· RAC Central RM / Management — Full Talent Pool</span></div>
+              <div class="search-grid">
+                <div><div class="field-label">Project Code (Optional)</div><select class="field-input"><option>— All Projects —</option><option>ACC_AStar_SF_Impl</option><option>GIC_SF_AMS</option><option>Daraz_SF_AMS</option><option>BIMB_SF_AMS5</option></select></div>
+                <div><div class="field-label">Resource Location</div><select class="field-input"><option>Any Location</option><option>Singapore</option><option>India</option><option>Malaysia</option><option>Philippines</option></select></div>
+                <div><div class="field-label">Job Position</div><select class="field-input"><option>Any Position</option><option>Senior Consultant</option><option>Consultant</option><option>Associate Consultant</option><option>Lead Consultant</option><option>Team Lead</option><option>Project Manager</option></select></div>
+                <div><div class="field-label">Primary Skill</div><select class="field-input"><option>Any Skill</option><option>SF – EC Core</option><option>SF – EC Payroll</option><option>SF – Recruitment Management</option><option>SF – Learning Management</option><option>SF – Integration (CPI)</option></select></div>
+                <div><div class="field-label">Months Needed</div><select class="field-input" multiple style="height:80px"><option>May 2026</option><option>Jun 2026</option><option>Jul 2026</option><option>Aug 2026</option><option>Sep 2026</option><option>Oct 2026</option><option>Nov 2026</option><option>Dec 2026</option></select></div>
+                <div><div class="field-label">Days Required / Month</div><input class="field-input" type="number" placeholder="e.g. 22"></div>
+              </div>
+              <div class="search-actions"><button class="btn-search">Search</button><button class="btn-clear">Clear</button><span class="access-note" style="color:var(--green)"> Full access — click name to view detailed profile</span></div>
+            </div>
+            <div class="section-card">
+              <div class="section-head"><div class="section-title">Search Results <span>· 6 Matches Found · Full Talent Pool</span></div></div>
+              <table>
+                <thead><tr><th>User ID</th><th>Employee Name</th><th>Reporting Manager</th><th>Location</th><th>Job Position</th><th>% Match</th></tr></thead>
+                <tbody>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27279</span></td><td><a class="emp-link" href="manager.html">Tripurari Tiwari ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td><td style="font-size:13px">Satish Subramanian</td><td>India</td><td>Senior Consultant</td><td><div class="match-wrap"><span class="match-num mn-high">91%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:91%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">SG/RA27174</span></td><td><a class="emp-link" href="manager.html">William Tham Tat Loon ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td><td style="font-size:13px">Satish Subramanian</td><td>Singapore</td><td>Senior Consultant</td><td><div class="match-wrap"><span class="match-num mn-high">84%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:84%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27302</span></td><td><a class="emp-link" href="manager.html">Ali Kazmi ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td><td style="font-size:13px">Mohammad Aquib Saddam</td><td>India</td><td>Consultant</td><td><div class="match-wrap"><span class="match-num mn-high">80%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:80%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27394</span></td><td><a class="emp-link" href="manager.html">Abhay Awale ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td><td style="font-size:13px">Satish Subramanian</td><td>India</td><td>Senior Consultant</td><td><div class="match-wrap"><span class="match-num mn-high">78%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:78%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">SG/RAT27003</span></td><td><a class="emp-link" href="manager.html">Neil Chandy ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td><td style="font-size:13px">Satish Subramanian</td><td>Singapore</td><td>Senior Consultant</td><td><div class="match-wrap"><span class="match-num mn-med">65%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:65%"></div></div></div></td></tr>
+                  <tr><td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">MY/RA27049</span></td><td><a class="emp-link" href="manager.html">Maisarah Binti Hamzah ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td><td style="font-size:13px">Mohammad Aquib Saddam</td><td>Malaysia</td><td>Consultant</td><td><div class="match-wrap"><span class="match-num mn-med">59%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:59%"></div></div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="footnote"><span></span><span>Full talent pool visible. Click any employee name to open their complete Employee Information profile. % Match based on skill alignment, role fit and availability window overlap across requested months.</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <span>© 2026 Rolling Arrays Technologies Pte. Ltd.</span>
+        <span class="footer-divider">·</span>
+        <span>RAC PeopleIQ v1.0</span>
+        <span class="footer-divider">·</span>
+        <span>All rights reserved</span>
+      </footer>
+    </div>
+  </div>
+<script>
+function switchRole(role,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));document.getElementById('panel-'+role).classList.add('active');btn.classList.add('active');}
+</script>
+<script>
+function toggleUserMenu() {
+  const menu = document.getElementById('userMenu');
+  menu.classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  const menu = document.getElementById('userMenu');
+  if (menu && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>

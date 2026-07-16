@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAC PeopleIQ – Search Talent</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CC0000;--red-light:#f9e6e6;--red-mid:#e8b0b0;--charcoal:#2D3748;--charcoal2:#4A5568;--charcoal3:#718096;--bg:#F7F8FA;--white:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E0;--green:#276749;--green2:#38A169;--green-bg:#F0FFF4;--amber:#B7791F;--amber2:#D69E2E;--amber-bg:#FFFBEB;--blue:#2B6CB0;--blue-bg:#EBF8FF;--purple:#6B46C1;--purple-bg:#FAF5FF;--shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--charcoal);min-height:100vh;font-size:14px;}
+.topnav{background:var(--white);border-bottom:2px solid var(--red);padding:0 28px;display:flex;align-items:center;height:58px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-md);}
+.nav-brand{display:flex;flex-direction:column;line-height:1.1;margin-right:36px;flex-shrink:0;}
+.nav-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--charcoal);}
+.nav-brand-name span{color:var(--red);}
+.nav-brand-sub{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--charcoal3);}
+.nav-divider{width:1px;height:32px;background:var(--border2);margin-right:28px;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;}
+.nav-link{padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;color:var(--charcoal3);text-decoration:none;display:inline-block;}
+.nav-link:hover{color:var(--charcoal);background:var(--bg);}
+.nav-link.active{color:var(--red);background:var(--red-light);}
+.nav-right{display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.coe-logo-wrap{display:flex;align-items:center;padding:4px 10px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);}
+.coe-logo-wrap img{height:22px;width:auto;}
+.nav-user{display:flex;align-items:center;gap:8px;padding:4px 10px;}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.user-name{font-size:13px;font-weight:600;color:var(--charcoal);}
+.user-role{font-size:11px;color:var(--charcoal3);}
+.subnav{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;height:40px;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--charcoal3);}
+.breadcrumb a{color:var(--charcoal3);text-decoration:none;}
+.breadcrumb strong{color:var(--charcoal);}
+.role-switch{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--charcoal3);}
+.role-btn{padding:4px 12px;border-radius:20px;border:1px solid var(--border2);background:var(--white);font-size:12px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;color:var(--charcoal3);}
+.role-btn.active{background:var(--red);color:white;border-color:var(--red);}
+.fy-badge{background:var(--charcoal);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-left:12px;}
+.main-wrap{max-width:1280px;margin:0 auto;padding:24px 28px;}
+.page-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--charcoal);margin-bottom:3px;}
+.page-title span{color:var(--red);}
+.page-subtitle{font-size:13px;color:var(--charcoal3);margin-bottom:18px;}
+
+/* Search panel */
+.search-panel{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:20px;margin-bottom:22px;}
+.search-title{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--charcoal);margin-bottom:14px;}
+.search-title span{color:var(--red);}
+.search-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
+.search-grid.restricted{grid-template-columns:repeat(2,1fr) 1fr 1fr;}
+.field-label{font-size:11px;font-weight:600;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:5px;}
+.field-input{width:100%;padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;font-family:'Barlow',sans-serif;color:var(--charcoal);background:var(--white);}
+.field-input:focus{outline:none;border-color:var(--red);}
+.field-input[required]{border-left:3px solid var(--red);}
+.search-actions{display:flex;gap:10px;align-items:center;}
+.btn-search{padding:9px 24px;background:var(--red);color:white;border:none;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;}
+.btn-clear{padding:9px 16px;background:var(--white);color:var(--charcoal3);border:1px solid var(--border2);border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;}
+.access-note{font-size:12px;color:var(--amber);font-style:italic;margin-left:auto;}
+
+/* Results */
+.section-card{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--charcoal);}
+.section-title span{color:var(--red);}
+table{width:100%;border-collapse:collapse;}
+thead th{text-align:left;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--charcoal3);background:var(--bg);border-bottom:1px solid var(--border);}
+tbody tr{border-bottom:1px solid var(--border);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#fafbfc;}
+tbody td{padding:12px 14px;vertical-align:middle;}
+.emp-link{font-weight:700;color:var(--red);text-decoration:underline dotted;cursor:pointer;font-size:13px;}
+.emp-link:hover{color:var(--charcoal);}
+.emp-plain{font-weight:700;color:var(--charcoal);font-size:13px;}
+.uid{font-size:11px;color:var(--charcoal3);font-family:monospace;margin-top:2px;}
+.match-wrap{display:flex;align-items:center;gap:8px;}
+.match-num{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;width:36px;text-align:right;flex-shrink:0;}
+.mn-high{color:var(--green);}.mn-med{color:var(--amber);}.mn-low{color:var(--red);}
+.match-bar-bg{flex:1;height:5px;background:var(--border);border-radius:10px;overflow:hidden;}
+.match-bar-fill{height:100%;border-radius:10px;}
+.mb-high{background:var(--green2);}.mb-med{background:var(--amber2);}.mb-low{background:var(--red);}
+.footnote{padding:12px 16px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--charcoal2);border-radius:6px;font-size:12px;color:var(--charcoal3);display:flex;align-items:flex-start;gap:8px;line-height:1.6;margin-top:4px;}
+
+/* access panels */
+.panel{display:none;}
+.panel.active{display:block;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-brand"><div class="nav-brand-name">RAC <span>PeopleIQ</span></div><div class="nav-brand-sub">Resource Management Platform</div></div>
+  <div class="nav-divider"></div>
+  <div class="nav-links">
+    <a class="nav-link" href="ess.html">My Dashboard</a>
+    <a class="nav-link" href="manager.html">My Team</a>
+    <a class="nav-link" href="my-projects.html">My Projects</a>
+    <a class="nav-link active" href="search-talent.html">Search Talent</a>
+    <a class="nav-link" href="admin.html">Admin</a>
+  </div>
+  <div class="nav-right">
+    <div class="coe-logo-wrap"><img src="RA_CoE_Logo.png" alt="RA CoE"></div>
+    <div class="nav-user"><div class="user-avatar">SS</div><div><div class="user-name">Satish Subramanian</div><div class="user-role">Practice Head · SF Practice · Singapore</div></div></div>
+  </div>
+</nav>
+<div class="subnav">
+  <div class="breadcrumb"><a href="ess.html">Home</a> &rsaquo; <strong>Search Talent</strong></div>
+  <div class="role-switch">
+    <span>View as:</span>
+    <button class="role-btn active" onclick="switchRole('pmo')">PM / CSM View</button>
+    <button class="role-btn" onclick="switchRole('rm')">RAC Central RM / Mgmt View</button>
+  </div>
+  
+</div>
+
+<div class="main-wrap">
+  <div class="page-title">Search <span>Talent</span></div>
+  <div class="page-subtitle">Find available consultants based on project needs · </div>
+
+  <!-- ═══ PMO VIEW (restricted) ═══ -->
+  <div class="panel active" id="panel-pmo">
+    <div class="search-panel">
+      <div class="search-title">Search Criteria <span>· PM / CSM Access</span></div>
+      <div style="background:var(--amber-bg);border:1px solid var(--amber2);border-radius:6px;padding:8px 14px;margin-bottom:14px;font-size:12px;color:var(--amber)">
+         You must select your <strong>Project Code</strong> first. Search is restricted to your assigned projects. To allocate talent, raise a request through RAC Central Resource Management Team.
+      </div>
+      <div class="search-grid">
+        <div>
+          <div class="field-label">Project Code <span style="color:var(--red)">*</span></div>
+          <select class="field-input" required>
+            <option value="">— Select your project —</option>
+            <option>ACC_AStar_SF_Impl — ASTAR</option>
+            <option>ACC_Mindef_SF_T&M1 — ASTAR/Mindef</option>
+            <option>AStar_SF_T&M2 — ASTAR LMS</option>
+            <option>ProjectRAY — Internal RAC</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Resource Location</div>
+          <select class="field-input">
+            <option>Any Location</option>
+            <option>Singapore</option>
+            <option>India</option>
+            <option>Malaysia</option>
+            <option>Philippines</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Job Position</div>
+          <select class="field-input">
+            <option>Any Position</option>
+            <option>Senior Consultant</option>
+            <option>Consultant</option>
+            <option>Associate Consultant</option>
+            <option>Lead Consultant</option>
+            <option>Team Lead</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Months Needed</div>
+          <select class="field-input" multiple style="height:80px">
+            <option>May 2026</option>
+            <option>Jun 2026</option>
+            <option>Jul 2026</option>
+            <option>Aug 2026</option>
+            <option>Sep 2026</option>
+            <option>Oct 2026</option>
+            <option>Nov 2026</option>
+            <option>Dec 2026</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Days Required / Month</div>
+          <input class="field-input" type="number" placeholder="e.g. 22">
+        </div>
+      </div>
+      <div class="search-actions">
+        <button class="btn-search"> Search</button>
+        <button class="btn-clear">Clear</button>
+        <span class="access-note">ℹ Results show name, reporting manager, location, position and match % only</span>
+      </div>
+    </div>
+
+    <!-- PMO Results — restricted columns, no clickable name -->
+    <div class="section-card">
+      <div class="section-head"><div class="section-title">Search Results <span>· 5 Matches Found · ACC_AStar_SF_Impl</span></div></div>
+      <table>
+        <thead>
+          <tr><th>User ID</th><th>Employee Name</th><th>Reporting Manager</th><th>Location</th><th>Job Position</th><th>% Match</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27279</span></td>
+            <td><span class="emp-plain">Tripurari Tiwari</span></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>India</td>
+            <td>Senior Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-high">91%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:91%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">SG/RA27174</span></td>
+            <td><span class="emp-plain">William Tham Tat Loon</span></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>Singapore</td>
+            <td>Senior Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-high">84%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:84%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27394</span></td>
+            <td><span class="emp-plain">Abhay Awale</span></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>India</td>
+            <td>Senior Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-high">78%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:78%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">SG/RAT27003</span></td>
+            <td><span class="emp-plain">Neil Chandy</span></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>Singapore</td>
+            <td>Senior Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-med">65%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:65%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27371</span></td>
+            <td><span class="emp-plain">Utsav Sen</span></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>India</td>
+            <td>Team Lead</td>
+            <td><div class="match-wrap"><span class="match-num mn-med">58%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:58%"></div></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footnote"><span></span><span>Results are restricted to your project scope. Employee names are not clickable — contact the Reporting Manager or RAC Central Resource Management Team to explore allocation. % Match is based on skill alignment, role fit and availability window overlap.</span></div>
+  </div>
+
+  <!-- ═══ RAC CENTRAL RM / MGMT VIEW (full) ═══ -->
+  <div class="panel" id="panel-rm">
+    <div class="search-panel">
+      <div class="search-title">Search Criteria <span>· RAC Central RM / Management Access — Full Talent Pool</span></div>
+      <div class="search-grid">
+        <div>
+          <div class="field-label">Project Code (Optional)</div>
+          <select class="field-input">
+            <option>— All Projects —</option>
+            <option>ACC_AStar_SF_Impl</option>
+            <option>GIC_SF_AMS</option>
+            <option>Daraz_SF_AMS</option>
+            <option>BIMB_SF_AMS5</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Resource Location</div>
+          <select class="field-input">
+            <option>Any Location</option>
+            <option>Singapore</option>
+            <option>India</option>
+            <option>Malaysia</option>
+            <option>Philippines</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Job Position</div>
+          <select class="field-input">
+            <option>Any Position</option>
+            <option>Senior Consultant</option>
+            <option>Consultant</option>
+            <option>Associate Consultant</option>
+            <option>Lead Consultant</option>
+            <option>Team Lead</option>
+            <option>Project Manager</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Primary Skill</div>
+          <select class="field-input">
+            <option>Any Skill</option>
+            <option>SF – EC Core</option>
+            <option>SF – EC Payroll</option>
+            <option>SF – Recruitment Management</option>
+            <option>SF – Learning Management</option>
+            <option>SF – Integration (CPI)</option>
+            <option>Project Management</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Months Needed</div>
+          <select class="field-input" multiple style="height:80px">
+            <option>May 2026</option><option>Jun 2026</option><option>Jul 2026</option><option>Aug 2026</option><option>Sep 2026</option><option>Oct 2026</option><option>Nov 2026</option><option>Dec 2026</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">Days Required / Month</div>
+          <input class="field-input" type="number" placeholder="e.g. 22">
+        </div>
+      </div>
+      <div class="search-actions">
+        <button class="btn-search"> Search</button>
+        <button class="btn-clear">Clear</button>
+        <span class="access-note" style="color:var(--green)"> Full access — click employee name to view detailed profile</span>
+      </div>
+    </div>
+
+    <!-- RM Results — clickable names, full pool -->
+    <div class="section-card">
+      <div class="section-head"><div class="section-title">Search Results <span>· 6 Matches Found · Full Talent Pool</span></div></div>
+      <table>
+        <thead>
+          <tr><th>User ID</th><th>Employee Name</th><th>Reporting Manager</th><th>Location</th><th>Job Position</th><th>% Match</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27279</span></td>
+            <td><a class="emp-link" href="manager.html">Tripurari Tiwari ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>India</td>
+            <td>Senior Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-high">91%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:91%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">SG/RA27174</span></td>
+            <td><a class="emp-link" href="manager.html">William Tham Tat Loon ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>Singapore</td>
+            <td>Senior Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-high">84%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:84%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27302</span></td>
+            <td><a class="emp-link" href="manager.html">Ali Kazmi ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td>
+            <td style="font-size:13px">Mohammad Aquib Saddam</td>
+            <td>India</td>
+            <td>Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-high">80%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:80%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">IN/RA27394</span></td>
+            <td><a class="emp-link" href="manager.html">Abhay Awale ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>India</td>
+            <td>Senior Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-high">78%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:78%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">SG/RAT27003</span></td>
+            <td><a class="emp-link" href="manager.html">Neil Chandy ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td>
+            <td style="font-size:13px">Satish Subramanian</td>
+            <td>Singapore</td>
+            <td>Senior Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-med">65%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:65%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span style="font-family:monospace;font-size:11px;color:var(--charcoal3)">MY/RA27049</span></td>
+            <td><a class="emp-link" href="manager.html">Maisarah Binti Hamzah ↗</a><div style="font-size:10px;color:var(--charcoal3)">Click to view full profile</div></td>
+            <td style="font-size:13px">Mohammad Aquib Saddam</td>
+            <td>Malaysia</td>
+            <td>Consultant</td>
+            <td><div class="match-wrap"><span class="match-num mn-med">59%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:59%"></div></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footnote"><span></span><span>Full talent pool visible. Click any employee name to open their complete Employee Information profile including allocation, skills, certifications and project history. % Match is based on skill alignment, role fit and availability window overlap across the requested months.</span></div>
+  </div>
+
+</div>
+
+<script>
+function switchRole(role) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + role).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAC PeopleIQ – My Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CC0000;--red-light:#f9e6e6;--red-mid:#e8b0b0;--charcoal:#2D3748;--charcoal2:#4A5568;--charcoal3:#718096;--bg:#F7F8FA;--white:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E0;--green:#276749;--green2:#38A169;--green-bg:#F0FFF4;--amber:#B7791F;--amber2:#D69E2E;--amber-bg:#FFFBEB;--blue:#2B6CB0;--blue-bg:#EBF8FF;--purple:#6B46C1;--purple-bg:#FAF5FF;--teal:#2C7A7B;--teal-bg:#E6FFFA;--shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--charcoal);min-height:100vh;font-size:14px;}
+.topnav{background:var(--white);border-bottom:2px solid var(--red);padding:0 28px;display:flex;align-items:center;height:58px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-md);}
+.nav-brand{display:flex;flex-direction:column;line-height:1.1;margin-right:36px;flex-shrink:0;}
+.nav-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--charcoal);}
+.nav-brand-name span{color:var(--red);}
+.nav-brand-sub{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--charcoal3);}
+.nav-divider{width:1px;height:32px;background:var(--border2);margin-right:28px;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;}
+.nav-link{padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;color:var(--charcoal3);text-decoration:none;display:inline-block;}
+.nav-link:hover{color:var(--charcoal);background:var(--bg);}
+.nav-link.active{color:var(--red);background:var(--red-light);}
+.nav-right{display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.coe-logo-wrap{display:flex;align-items:center;padding:4px 10px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);}
+.coe-logo-wrap img{height:22px;width:auto;}
+.nav-user{display:flex;align-items:center;gap:8px;padding:4px 10px;}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.user-name{font-size:13px;font-weight:600;color:var(--charcoal);}
+.user-role{font-size:11px;color:var(--charcoal3);}
+.subnav{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;height:40px;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--charcoal3);}
+.breadcrumb a{color:var(--charcoal3);text-decoration:none;}
+.breadcrumb a:hover{color:var(--red);}
+.breadcrumb strong{color:var(--charcoal);}
+.sub-tabs{display:flex;margin-left:32px;}
+.sub-tab{padding:0 18px;height:40px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--charcoal3);text-decoration:none;border-bottom:2px solid transparent;cursor:pointer;}
+.sub-tab:hover{color:var(--charcoal);}
+.sub-tab.active{color:var(--red);border-bottom-color:var(--red);}
+.fy-badge{margin-left:auto;background:var(--charcoal);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.main-wrap{max-width:1280px;margin:0 auto;padding:24px 28px;}
+.page-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--charcoal);margin-bottom:3px;}
+.page-title span{color:var(--red);}
+.page-subtitle{font-size:13px;color:var(--charcoal3);margin-bottom:18px;}
+
+/* Tab panels */
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* Filters bar */
+.filters-bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+.filter-input{padding:7px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;font-family:'Barlow',sans-serif;color:var(--charcoal);background:var(--white);}
+.filter-input:focus{outline:none;border-color:var(--red);}
+.filter-btn{padding:7px 16px;background:var(--red);color:white;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;}
+
+/* Section card */
+.section-card{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--charcoal);}
+.section-title span{color:var(--red);}
+
+/* Team table */
+table{width:100%;border-collapse:collapse;}
+thead th{text-align:left;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--charcoal3);background:var(--bg);border-bottom:1px solid var(--border);}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#fff8f8;cursor:pointer;}
+tbody td{padding:11px 14px;vertical-align:middle;}
+.emp-name{font-weight:700;color:var(--red);font-size:13px;text-decoration:underline dotted;cursor:pointer;}
+.emp-name:hover{color:var(--charcoal);}
+.uid{font-size:11px;color:var(--charcoal3);font-family:monospace;}
+.status-pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;}
+.sp-active{background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;}
+.sp-resigned{background:var(--red-light);color:var(--red);border:1px solid var(--red-mid);}
+.gap-val{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;}
+.gap-val.red{color:var(--red);}
+.gap-val.green{color:var(--green);}
+.gap-val.amber{color:var(--amber);}
+.alloc-val{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--green);}
+
+/* Employee Info detail card */
+.detail-card{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:20px;margin-bottom:22px;}
+.detail-card-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.detail-card-title span{color:var(--red);}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.detail-col{display:flex;flex-direction:column;gap:12px;}
+.detail-field{}
+.detail-label{font-size:11px;font-weight:600;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px;}
+.detail-value{font-size:13px;font-weight:600;color:var(--charcoal);}
+.detail-value.red{color:var(--red);}
+.detail-value.green{color:var(--green);}
+.detail-value.amber{color:var(--amber);}
+.detail-value.purple{color:var(--purple);}
+.ind-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;}
+.ind-green{background:var(--green2);}
+.ind-red{background:var(--red);}
+
+/* Month grid for allocation */
+.alloc-grid-wrap{overflow-x:auto;}
+.alloc-grid{border-collapse:collapse;min-width:900px;width:100%;}
+.alloc-grid th{text-align:center;padding:8px 6px;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--charcoal3);background:var(--bg);border:1px solid var(--border);}
+.alloc-grid th.proj-col{text-align:left;min-width:160px;}
+.alloc-grid .max-row td{font-size:10px;color:var(--charcoal3);text-align:center;background:#f0f4f8;border:1px solid var(--border);padding:4px;}
+.alloc-grid .max-row td.proj-col{text-align:left;font-weight:600;}
+.alloc-grid td{text-align:center;padding:8px 6px;border:1px solid var(--border);font-size:13px;font-weight:600;}
+.alloc-grid td.proj-col{text-align:left;font-size:12px;}
+.alloc-grid .total-row td{background:var(--bg);font-weight:700;font-size:13px;}
+.alloc-grid .total-row td.proj-col{color:var(--charcoal2);}
+.cell-full{color:var(--green);}
+.cell-partial{color:var(--amber);}
+.cell-over{color:var(--red);background:var(--red-light);}
+.cell-empty{color:var(--charcoal3);}
+
+/* Opportunity table */
+.match-wrap{display:flex;align-items:center;gap:8px;}
+.match-num{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;width:36px;text-align:right;flex-shrink:0;}
+.mn-high{color:var(--green);}.mn-med{color:var(--amber);}.mn-low{color:var(--red);}
+.match-bar-bg{flex:1;height:5px;background:var(--border);border-radius:10px;overflow:hidden;}
+.match-bar-fill{height:100%;border-radius:10px;}
+.mb-high{background:var(--green2);}.mb-med{background:var(--amber2);}.mb-low{background:var(--red);}
+.req-btn{background:var(--white);border:1.5px solid var(--charcoal2);color:var(--charcoal2);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;}
+.req-btn:hover{background:var(--red);border-color:var(--red);color:white;}
+
+/* skill compact */
+.skill-group-sm{margin-bottom:12px;}
+.skill-group-title-sm{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;padding:3px 7px;border-radius:3px;}
+.sgt-l5{background:var(--green-bg);color:var(--green);}
+.sgt-l4{background:var(--teal-bg);color:var(--teal);}
+.sgt-l3{background:var(--blue-bg);color:var(--blue);}
+.sgt-l1{background:var(--purple-bg);color:var(--purple);}
+.skill-item-sm{display:flex;align-items:center;gap:8px;padding:4px 0;}
+.skill-name-sm{font-size:11px;color:var(--charcoal);flex:1;}
+.skill-bar-bg-sm{width:80px;height:5px;background:var(--border);border-radius:10px;overflow:hidden;flex-shrink:0;}
+.sb-fill{height:100%;border-radius:10px;}
+.sf-l5{background:var(--green2);width:100%;}.sf-l4{background:var(--teal);width:80%;}.sf-l3{background:var(--blue);width:60%;}.sf-l1{background:var(--purple);width:20%;}
+.skill-badge-sm{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;flex-shrink:0;}
+.sb-l5{background:var(--green-bg);color:var(--green);}.sb-l4{background:var(--teal-bg);color:var(--teal);}.sb-l3{background:var(--blue-bg);color:var(--blue);}.sb-l1{background:var(--purple-bg);color:var(--purple);}
+
+.skills-two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;}
+.footnote{padding:12px 16px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--charcoal2);border-radius:6px;font-size:12px;color:var(--charcoal3);display:flex;align-items:flex-start;gap:8px;line-height:1.6;margin-top:4px;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--charcoal3);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:16px;padding:6px 0;}
+.back-btn:hover{color:var(--red);}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-brand"><div class="nav-brand-name">RAC <span>PeopleIQ</span></div><div class="nav-brand-sub">Resource Management Platform</div></div>
+  <div class="nav-divider"></div>
+  <div class="nav-links">
+    <a class="nav-link" href="ess.html">My Dashboard</a>
+    <a class="nav-link active" href="manager.html">My Team</a>
+    <a class="nav-link" href="my-projects.html">My Projects</a>
+    <a class="nav-link" href="search-talent.html">Search Talent</a>
+    <a class="nav-link" href="admin.html">Admin</a>
+  </div>
+  <div class="nav-right">
+    <div class="coe-logo-wrap"><img src="RA_CoE_Logo.png" alt="RA CoE"></div>
+    <div class="nav-user"><div class="user-avatar">SS</div><div><div class="user-name">Satish Subramanian</div><div class="user-role">Practice Head · SF Practice · Singapore</div></div></div>
+  </div>
+</nav>
+<div class="subnav">
+  <div class="breadcrumb"><a href="ess.html">Home</a> &rsaquo; <strong>My Team</strong></div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" id="tab-dashboard" onclick="showTab('dashboard')">Team Dashboard</div>
+    <div class="sub-tab" id="tab-employee" onclick="showTab('employee')">Employee Information</div>
+  </div>
+  
+</div>
+
+<div class="main-wrap">
+
+<!-- ═══ TAB 1: TEAM DASHBOARD ═══ -->
+<div class="tab-panel active" id="panel-dashboard">
+  <div class="page-title">My <span>Team</span></div>
+  <div class="page-subtitle">Reporting Manager View · Satish Subramanian · </div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-title">My Team <span>· 12 Members</span></div>
+    </div>
+    <div style="padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);">
+      <div class="filters-bar">
+        <select class="filter-input"><option>All Locations</option><option>Singapore</option><option>India</option></select>
+        <select class="filter-input"><option>All Positions</option><option>Senior Consultant</option><option>Consultant</option><option>Associate Consultant</option><option>Team Lead</option><option>Lead Consultant</option><option>Project Manager</option></select>
+        <input type="date" class="filter-input" placeholder="Hire Date From">
+        <input type="date" class="filter-input" placeholder="Hire Date To">
+        <button class="filter-btn">Apply</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Employee Name</th>
+          <th>Status</th>
+          <th>Location</th>
+          <th>Job Position</th>
+          <th>Hire Date</th>
+          <th>Annual Min. Target</th>
+          <th>Days Allocated</th>
+          <th>Unallocated Gap</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Active employees first, sorted by hire date -->
+        <tr onclick="showEmployee('carissa')">
+          <td><span class="uid">SG/RA27170</span></td>
+          <td><span class="emp-name">Carissa Cheong</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>Singapore</td>
+          <td>Senior Consultant</td>
+          <td>03 Jan 2023</td>
+          <td>254</td>
+          <td><span class="alloc-val">88</span></td>
+          <td><span class="gap-val red"> −166</span></td>
+        </tr>
+        <tr onclick="showEmployee('gerard')">
+          <td><span class="uid">SG/RA27173</span></td>
+          <td><span class="emp-name">Gerard Tong Kwok Wei</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>Singapore</td>
+          <td>Project Manager</td>
+          <td>27 Mar 2023</td>
+          <td>254</td>
+          <td><span class="alloc-val">110</span></td>
+          <td><span class="gap-val amber"> −144</span></td>
+        </tr>
+        <tr onclick="showEmployee('william')">
+          <td><span class="uid">SG/RA27174</span></td>
+          <td><span class="emp-name">William Tham Tat Loon</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>Singapore</td>
+          <td>Senior Consultant</td>
+          <td>02 May 2023</td>
+          <td>254</td>
+          <td><span class="alloc-val">22</span></td>
+          <td><span class="gap-val red"> −232</span></td>
+        </tr>
+        <tr onclick="showEmployee('samuel')">
+          <td><span class="uid">SG/RA27182</span></td>
+          <td><span class="emp-name">Samuel Koh</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>Singapore</td>
+          <td>Consultant</td>
+          <td>12 Sep 2023</td>
+          <td>254</td>
+          <td><span class="alloc-val">88</span></td>
+          <td><span class="gap-val red"> −166</span></td>
+        </tr>
+        <tr onclick="showEmployee('tripurari')">
+          <td><span class="uid">IN/RA27279</span></td>
+          <td><span class="emp-name">Tripurari Tiwari</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>India</td>
+          <td>Senior Consultant</td>
+          <td>25 Sep 2023</td>
+          <td>247</td>
+          <td><span class="alloc-val">187</span></td>
+          <td><span class="gap-val amber"> −60</span></td>
+        </tr>
+        <tr onclick="showEmployee('neil')">
+          <td><span class="uid">SG/RAT27003</span></td>
+          <td><span class="emp-name">Neil Chandy</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>Singapore</td>
+          <td>Senior Consultant</td>
+          <td>03 Jun 2024</td>
+          <td>254</td>
+          <td><span class="alloc-val">22</span></td>
+          <td><span class="gap-val red"> −232</span></td>
+        </tr>
+        <tr onclick="showEmployee('utsav')">
+          <td><span class="uid">IN/RA27371</span></td>
+          <td><span class="emp-name">Utsav Sen</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>India</td>
+          <td>Team Lead</td>
+          <td>20 May 2025</td>
+          <td>247</td>
+          <td><span class="alloc-val">132</span></td>
+          <td><span class="gap-val amber"> −115</span></td>
+        </tr>
+        <tr onclick="showEmployee('vibha')">
+          <td><span class="uid">IN/RA27391</span></td>
+          <td><span class="emp-name">Vibha Malhotra</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>India</td>
+          <td>Lead Consultant</td>
+          <td>01 Jul 2025</td>
+          <td>247</td>
+          <td><span class="alloc-val">110</span></td>
+          <td><span class="gap-val amber"> −137</span></td>
+        </tr>
+        <tr onclick="showEmployee('abhay')">
+          <td><span class="uid">IN/RA27394</span></td>
+          <td><span class="emp-name">Abhay Awale</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>India</td>
+          <td>Senior Consultant</td>
+          <td>08 Jul 2025</td>
+          <td>247</td>
+          <td><span class="alloc-val">33</span></td>
+          <td><span class="gap-val red"> −214</span></td>
+        </tr>
+        <tr onclick="showEmployee('anthony')">
+          <td><span class="uid">SG/RA27214</span></td>
+          <td><span class="emp-name">Anthony Chong Qi Hui</span></td>
+          <td><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></td>
+          <td>Singapore</td>
+          <td>Associate Consultant</td>
+          <td>01 Aug 2025</td>
+          <td>254</td>
+          <td><span class="alloc-val">110</span></td>
+          <td><span class="gap-val amber"> −144</span></td>
+        </tr>
+        <!-- Resigned employees below active -->
+        <tr onclick="showEmployee('elvira')" style="opacity:0.75">
+          <td><span class="uid">SG/RA27159</span></td>
+          <td><span class="emp-name">Elvira Novita Ningsih Halim</span></td>
+          <td><span class="status-pill sp-resigned"><span class="ind-dot ind-red"></span>Resigned</span></td>
+          <td>Singapore</td>
+          <td>Senior Consultant</td>
+          <td>04 Jul 2022</td>
+          <td>254</td>
+          <td><span class="alloc-val" style="color:var(--charcoal3)">264</span></td>
+          <td><span class="gap-val green"> Relieving: 29 May 2026</span></td>
+        </tr>
+        <tr onclick="showEmployee('junsheng')" style="opacity:0.75">
+          <td><span class="uid">SG/RA27167</span></td>
+          <td><span class="emp-name">Jun Sheng Ng</span></td>
+          <td><span class="status-pill sp-resigned"><span class="ind-dot ind-red"></span>Resigned</span></td>
+          <td>Singapore</td>
+          <td>Senior Consultant</td>
+          <td>26 Sep 2022</td>
+          <td>254</td>
+          <td><span class="alloc-val" style="color:var(--charcoal3)">110</span></td>
+          <td><span class="gap-val green"> Relieving: 29 May 2026</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnote"><span></span><span>Active employees shown first, sorted by hire date (earliest first). Click any employee name to view full details in <strong>Employee Information</strong> tab. Gap = Annual Minimum Target minus Billable Days Allocated. Data sourced from Rhombus (R1.0).</span></div>
+</div>
+
+<!-- ═══ TAB 2: EMPLOYEE INFORMATION ═══ -->
+<div class="tab-panel" id="panel-employee">
+  <div class="back-btn" onclick="showTab('dashboard')">← Back to Team Dashboard</div>
+  <div class="page-title">Employee <span>Information</span></div>
+  <div class="page-subtitle">Detailed view · Carissa Cheong · SG/RA27170</div>
+
+  <!-- Section 1: Employee Information -->
+  <div class="detail-card">
+    <div class="detail-card-title">Section 1 · <span>Employee Information</span></div>
+    <div class="detail-grid">
+      <div class="detail-col">
+        <div class="detail-field"><div class="detail-label">User ID</div><div class="detail-value">SG/RA27170</div></div>
+        <div class="detail-field"><div class="detail-label">Employee Name</div><div class="detail-value">Carissa Cheong</div></div>
+        <div class="detail-field"><div class="detail-label">Status</div><div class="detail-value"><span class="status-pill sp-active"><span class="ind-dot ind-green"></span>Active</span></div></div>
+        <div class="detail-field"><div class="detail-label">Location</div><div class="detail-value">Singapore</div></div>
+        <div class="detail-field"><div class="detail-label">Hire Date</div><div class="detail-value">03 Jan 2023</div></div>
+        <div class="detail-field"><div class="detail-label">Resigned</div><div class="detail-value green">No</div></div>
+        <div class="detail-field"><div class="detail-label">Relieving Date</div><div class="detail-value" style="color:var(--charcoal3)">—</div></div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-field"><div class="detail-label">Business Unit</div><div class="detail-value">SuccessFactors</div></div>
+        <div class="detail-field"><div class="detail-label">Job Title</div><div class="detail-value">Consultant</div></div>
+        <div class="detail-field"><div class="detail-label">Job Position</div><div class="detail-value">Senior Consultant</div></div>
+        <div class="detail-field"><div class="detail-label">Primary Skill</div><div class="detail-value">RCM (Recruitment)</div></div>
+        <div class="detail-field"><div class="detail-label">Resource Skill Bundles</div><div class="detail-value">Talent Suite · Soft Skills (Consulting)</div></div>
+        <div class="detail-field"><div class="detail-label">Resource Type</div><div class="detail-value">Consultant — IC</div></div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-field"><div class="detail-label">Annual Minimum Target</div><div class="detail-value">254 days</div></div>
+        <div class="detail-field"><div class="detail-label">Days Allocated ()</div><div class="detail-value green">88 days</div></div>
+        <div class="detail-field"><div class="detail-label">Unallocated Gap</div><div class="detail-value red"><span></span> −166 days</div></div>
+        <div class="detail-field"><div class="detail-label">Non-Billable Allocation</div><div class="detail-value purple">0 days</div></div>
+        <div class="detail-field"><div class="detail-label">Billable Utilisation %</div><div class="detail-value amber">34.6%</div></div>
+        <div class="detail-field"><div class="detail-label">Overall Utilisation %</div><div class="detail-value amber">34.6%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Employee Development -->
+  <div class="section-card">
+    <div class="section-head"><div class="section-title">Section 2 · <span>Employee Development</span></div></div>
+    <div style="padding:16px 20px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <!-- Certifications -->
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">Certifications</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:16px"></span>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:600;color:var(--charcoal)">SF – EC Core · Associate</div>
+              <div style="font-size:11px;color:var(--charcoal3)">SAP · C_THR81 · 2023</div>
+            </div>
+            <span style="background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:700"> Accepted</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 0">
+            <span style="font-size:16px">️</span>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:600;color:var(--charcoal)">SF – Recruitment Management · Associate</div>
+              <div style="font-size:11px;color:var(--charcoal3)">SAP · C_THR83 · 2023</div>
+            </div>
+            <span style="background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:700"> Accepted</span>
+          </div>
+        </div>
+        <!-- Skills compact -->
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">Skill Levels</div>
+          <div class="skills-two-col">
+            <div>
+              <div class="skill-group-sm">
+                <div class="skill-group-title-sm sgt-l5">Expert (L5)</div>
+                <div class="skill-item-sm"><span class="skill-name-sm">SS – Consulting</span><div class="skill-bar-bg-sm"><div class="sb-fill sf-l5"></div></div><span class="skill-badge-sm sb-l5">Expert</span></div>
+                <div class="skill-item-sm"><span class="skill-name-sm">SS – Oral Communication</span><div class="skill-bar-bg-sm"><div class="sb-fill sf-l5"></div></div><span class="skill-badge-sm sb-l5">Expert</span></div>
+              </div>
+              <div class="skill-group-sm">
+                <div class="skill-group-title-sm sgt-l4">Advanced (L4)</div>
+                <div class="skill-item-sm"><span class="skill-name-sm">SF – Career Development</span><div class="skill-bar-bg-sm"><div class="sb-fill sf-l4"></div></div><span class="skill-badge-sm sb-l4">Advanced</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-group-sm">
+                <div class="skill-group-title-sm sgt-l3">Consultant (L3)</div>
+                <div class="skill-item-sm"><span class="skill-name-sm">SF – Recruitment Mgmt</span><div class="skill-bar-bg-sm"><div class="sb-fill sf-l3"></div></div><span class="skill-badge-sm sb-l3">Consultant</span></div>
+                <div class="skill-item-sm"><span class="skill-name-sm">SF – EC Core</span><div class="skill-bar-bg-sm"><div class="sb-fill sf-l3"></div></div><span class="skill-badge-sm sb-l3">Consultant</span></div>
+              </div>
+              <div class="skill-group-sm">
+                <div class="skill-group-title-sm sgt-l1">Associate (L1)</div>
+                <div class="skill-item-sm"><span class="skill-name-sm">SF – Onboarding</span><div class="skill-bar-bg-sm"><div class="sb-fill sf-l1"></div></div><span class="skill-badge-sm sb-l1">Associate</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Employee Project Allocation -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-title">Section 3 · <span>Employee Project Allocation</span></div>
+      <div style="display:flex;gap:8px">
+        <select class="filter-input" style="font-size:12px;padding:4px 8px"><option>All Projects</option><option>Active</option><option>Inactive</option></select>
+        <input class="filter-input" style="font-size:12px;padding:4px 8px" placeholder="Customer name...">
+      </div>
+    </div>
+    <div style="padding:16px 20px">
+      <div class="alloc-grid-wrap">
+        <table class="alloc-grid">
+          <thead>
+            <tr>
+              <th class="proj-col">Project / Customer</th>
+              <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Max row for SG -->
+            <tr class="max-row">
+              <td class="proj-col">Max days (Singapore)</td>
+              <td>21</td><td>18</td><td>22</td><td>21</td><td>19</td><td>22</td><td>23</td><td>21</td><td>22</td><td>22</td><td>21</td><td>22</td>
+              <td>254</td>
+            </tr>
+            <!-- Project row -->
+            <tr>
+              <td class="proj-col">
+                <div style="font-weight:600;font-size:12px">ASTAR — ACC_AStar_SF_Impl</div>
+                <div style="font-size:10px;color:var(--charcoal3)">PM: Satish Subramanian · Active</div>
+              </td>
+              <td class="cell-full">22</td>
+              <td class="cell-full">22</td>
+              <td class="cell-full">22</td>
+              <td class="cell-full">22</td>
+              <td class="cell-empty">—</td>
+              <td class="cell-empty">—</td>
+              <td class="cell-empty">—</td>
+              <td class="cell-empty">—</td>
+              <td class="cell-empty">—</td>
+              <td class="cell-empty">—</td>
+              <td class="cell-empty">—</td>
+              <td class="cell-empty">—</td>
+              <td style="font-weight:700;color:var(--green)">88</td>
+            </tr>
+            <!-- Total row -->
+            <tr class="total-row">
+              <td class="proj-col" style="font-weight:700">Monthly Total</td>
+              <td class="cell-full">22</td>
+              <td class="cell-full">22</td>
+              <td class="cell-full">22</td>
+              <td class="cell-full">22</td>
+              <td class="cell-empty">0</td>
+              <td class="cell-empty">0</td>
+              <td class="cell-empty">0</td>
+              <td class="cell-empty">0</td>
+              <td class="cell-empty">0</td>
+              <td class="cell-empty">0</td>
+              <td class="cell-empty">0</td>
+              <td class="cell-empty">0</td>
+              <td style="font-weight:800;color:var(--green)">88</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--charcoal3)">
+         Red cell = allocation exceeds country monthly maximum &nbsp;|&nbsp; Green = allocated &nbsp;|&nbsp; — = no allocation
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Project Allocation Opportunity -->
+  <div class="section-card">
+    <div class="section-head"><div class="section-title">Section 4 · <span>Project Allocation Opportunity</span></div></div>
+    <div style="padding:10px 20px 6px;font-size:12px;color:var(--charcoal3);font-style:italic">Showing projects with open allocation gaps that match Carissa Cheong's skill profile and availability. To allocate, raise a request through RAC Central Resource Management Team.</div>
+    <table>
+      <thead>
+        <tr><th>Customer</th><th>Project Code</th><th>Project Manager</th><th>Start Date</th><th>End Date</th><th>% Match</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div style="font-weight:600;font-size:13px">GIC</div><div style="font-size:11px;color:var(--charcoal3)">Singapore</div></td>
+          <td><span style="font-family:monospace;font-size:12px">GIC_SF_AMS</span></td>
+          <td><div style="font-size:13px;font-weight:500">Shubhangee .</div></td>
+          <td style="font-size:12px">01 Jun 2023</td>
+          <td style="font-size:12px">31 May 2029</td>
+          <td><div class="match-wrap"><span class="match-num mn-high">87%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:87%"></div></div></div></td>
+          <td><button class="req-btn">Request via RM Team</button></td>
+        </tr>
+        <tr>
+          <td><div style="font-weight:600;font-size:13px">ASTAR</div><div style="font-size:11px;color:var(--charcoal3)">Singapore</div></td>
+          <td><span style="font-family:monospace;font-size:12px">AStar_SF_T&M2</span></td>
+          <td><div style="font-size:13px;font-weight:500">Satish Subramanian</div></td>
+          <td style="font-size:12px">01 Apr 2026</td>
+          <td style="font-size:12px">31 Mar 2027</td>
+          <td><div class="match-wrap"><span class="match-num mn-high">79%</span><div class="match-bar-bg"><div class="match-bar-fill mb-high" style="width:79%"></div></div></div></td>
+          <td><button class="req-btn">Request via RM Team</button></td>
+        </tr>
+        <tr>
+          <td><div style="font-weight:600;font-size:13px">Daraz</div><div style="font-size:11px;color:var(--charcoal3)">Singapore</div></td>
+          <td><span style="font-family:monospace;font-size:12px">Daraz_SF_AMS</span></td>
+          <td><div style="font-size:13px;font-weight:500">Shreya Kalra</div></td>
+          <td style="font-size:12px">01 Nov 2023</td>
+          <td style="font-size:12px">31 Jan 2026</td>
+          <td><div class="match-wrap"><span class="match-num mn-med">61%</span><div class="match-bar-bg"><div class="match-bar-fill mb-med" style="width:61%"></div></div></div></td>
+          <td><button class="req-btn">Request via RM Team</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnote"><span></span><span>% Match is calculated based on skill alignment, role match, and availability window overlap. Reporting Manager can review opportunities and raise a request to RAC Central Resource Management Team — direct allocation is not permitted through this screen.</span></div>
+</div><!-- /panel-employee -->
+
+</div><!-- /main-wrap -->
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+function showEmployee(name) {
+  showTab('employee');
+}
+</script>
+</body>
+</html>

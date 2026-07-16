@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAC PeopleIQ – My Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── App shell ────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+
+/* ── Design tokens ───────────────────────── */
+:root {
+  --brand-blue: #3B3B98; --brand-blue-light: #EEF2FF; --brand-blue-mid: #C7D2FE; --brand-blue-dark: #1E1B4B; --brand-red: #CC0000;
+  --sidebar-bg: #FFFFFF; --sidebar-border: #F1F5F9;
+  --bg: #F8FAFC; --surface: #FFFFFF; --border: #E2E8F0; --border-light: #F1F5F9;
+  --text-primary: #1E293B; --text-secondary: #64748B; --text-muted: #94A3B8; --text-link: #3B3B98;
+  --green: #16A34A; --green-bg: #F0FDF4; --green-border: #BBF7D0;
+  --amber: #D97706; --amber-bg: #FFFBEB; --amber-border: #FDE68A;
+  --red: #DC2626; --red-bg: #FEF2F2; --red-border: #FECACA;
+  --purple: #7C3AED; --purple-bg: #F5F3FF; --purple-border: #DDD6FE;
+  --white: #FFFFFF; --charcoal: #1E293B; --charcoal2: #64748B; --charcoal3: #94A3B8; --border2: #E2E8F0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* ── Base ─────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;}
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; color: #1E293B; background: #F8FAFC; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; margin: 0; padding: 0; }
+
+/* ── Sidebar ──────────────────────────────── */
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; min-height: 100vh; height: 100vh; position: sticky; top: 0; background: #FFFFFF; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; z-index: 200; }
+.sb-brand { padding: 18px 16px 14px; border-bottom: 1px solid #F1F5F9; }
+.sb-logo-text { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #1E1B4B; letter-spacing: -0.2px; }
+.sb-logo-text span { color: #CC0000; }
+.sb-tagline { font-size: 9px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; color: #94A3B8; margin-top: 2px; }
+.sb-user { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #F1F5F9; }
+.sb-avatar { width: 28px; height: 28px; border-radius: 50%; background: #3B3B98; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #FFFFFF; flex-shrink: 0; }
+.sb-username { font-size: 12px; font-weight: 500; color: #1E293B; line-height: 1.3; }
+.sb-userrole { font-size: 10px; color: #94A3B8; margin-top: 1px; }
+.sb-nav { flex: 1; padding: 8px 0; overflow-y: auto; }
+.sb-section { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #64748B; padding: 14px 16px 4px; }
+.sb-link { display: flex; align-items: center; gap: 9px; padding: 7px 12px; margin: 1px 8px; font-size: 13px; font-weight: 400; color: #1E293B; text-decoration: none; border-radius: 6px; border-left: none; transition: all 0.12s ease; }
+.sb-link:hover { background: #F1F5F9; color: #1E293B; }
+.sb-link.active { background: #EEF2FF; color: #3B3B98; font-weight: 500; }
+.sb-link svg { flex-shrink: 0; width: 16px; height: 16px; }
+.sb-icon { display: none; }
+.sb-bottom { margin-top: auto; padding: 12px 16px; border-top: 1px solid #F1F5F9; display: flex; flex-direction: column; gap: 8px; }
+.sb-bottom-row { display: flex; align-items: center; justify-content: center; }
+.sb-fy { font-size: 11px; font-weight: 500; color: #94A3B8; }
+.sb-logo-img { height: 32px; opacity: 1; filter: none; object-fit: contain; }
+.sb-logout { display: flex; align-items: center; gap: 9px; padding: 6px 4px; font-size: 12px; font-weight: 400; color: #64748B; text-decoration: none; border-radius: 6px; transition: all 0.12s ease; cursor: pointer; width: 100%; background: none; border: none; font-family: 'Inter', sans-serif; }
+.sb-logout:hover { color: #DC2626; background: #FEF2F2; }
+.main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.topbar { height: 46px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; flex-shrink: 0; }
+.topbar-left { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.tb-home { color: #94A3B8; font-weight: 400; }
+.tb-sep { color: #94A3B8; }
+.tb-page { color: #1E293B; font-weight: 500; }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.tb-sync { font-size: 11px; color: #94A3B8; }
+.tb-avatar { width: 28px; height: 28px; border-radius: 50%; background: #3B3B98; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: #FFFFFF; }
+.main-content { flex: 1; overflow-y: auto; padding: 24px 28px; }
+.subnav, .sub-nav, [class*="subnav"], [class*="sub-nav"] { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; position: sticky !important; top: 46px !important; z-index: 99 !important; display: flex; align-items: center; padding: 0 24px; overflow-x: auto; white-space: nowrap; }
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #94A3B8; flex-shrink: 0; }
+.breadcrumb a { color: #94A3B8; text-decoration: none; }
+.breadcrumb a:hover { color: #3B3B98; }
+.breadcrumb strong { color: #1E293B; }
+.sub-tabs { display: flex; margin-left: 32px; flex: 1; flex-wrap: nowrap; }
+.sub-tab { padding: 0 18px; height: 40px; display: flex; align-items: center; font-size: 13px; font-weight: 400; color: #64748B; text-decoration: none; border-bottom: 2px solid transparent; transition: all 0.15s; flex-shrink: 0; }
+.sub-tab:hover { color: #1E293B; }
+.sub-tab.active { color: #3B3B98; border-bottom-color: #3B3B98; font-weight: 500; }
+.fy-badge { margin-left: auto; background: #EEF2FF; color: #3B3B98; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid #BFDBFE; flex-shrink: 0; }
+.user-menu { position: relative; }
+.user-trigger { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 5px 8px; border-radius: 8px; transition: background 0.12s ease; border: 1px solid transparent; }
+.user-trigger:hover { background: #F8FAFC; border-color: #E2E8F0; }
+.user-avatar { width: 30px; height: 30px; border-radius: 50%; background: #3B3B98; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #FFFFFF; flex-shrink: 0; }
+.user-info { display: flex; flex-direction: column; align-items: flex-start; }
+.user-name { font-size: 12px; font-weight: 500; color: #1E293B; line-height: 1.2; }
+.user-role { font-size: 10px; color: #94A3B8; line-height: 1.2; }
+.chevron-icon { color: #94A3B8; flex-shrink: 0; transition: transform 0.15s ease; }
+.user-menu.open .chevron-icon { transform: rotate(180deg); }
+.user-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 220px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04); z-index: 500; overflow: hidden; }
+.user-menu.open .user-dropdown { display: block; }
+.dropdown-header { padding: 14px 16px 12px; background: #F8FAFC; border-bottom: 1px solid #F1F5F9; }
+.dropdown-name { font-size: 13px; font-weight: 600; color: #1E293B; margin-bottom: 2px; }
+.dropdown-email { font-size: 11px; color: #64748B; margin-bottom: 8px; }
+.dropdown-role-badge { display: inline-block; font-size: 10px; font-weight: 500; background: #EEF2FF; color: #3B3B98; border: 1px solid #BFDBFE; border-radius: 4px; padding: 2px 8px; }
+.dropdown-divider { height: 1px; background: #F1F5F9; margin: 4px 0; }
+.dropdown-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-size: 13px; font-weight: 400; color: #64748B; text-decoration: none; transition: background 0.1s ease; cursor: pointer; }
+.dropdown-item:hover { background: #F8FAFC; color: #1E293B; }
+.dropdown-signout { color: #DC2626; }
+.dropdown-signout:hover { background: #FEF2F2; color: #DC2626; }
+.page-footer { display: flex; align-items: center; gap: 8px; padding: 16px 28px; font-size: 11px; color: #CBD5E0; border-top: 1px solid #F1F5F9; background: #FFFFFF; flex-shrink: 0; }
+.footer-divider { color: #E2E8F0; }
+
+/* ── Page content ─────────────────────────── */
+.main-wrap{max-width:1280px;margin:0 auto;}
+.page-title{font-family:'Inter',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.3px;color:#1E293B;margin-bottom:3px;}
+.page-title span{color:#1E293B;}
+.page-subtitle{font-size:12px;font-weight:400;color:#94A3B8;margin-bottom:18px;}
+.section-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:#94A3B8;margin-bottom:10px;}
+.stat-val{font-family:'Inter',sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.5px;line-height:1;margin-bottom:4px;}
+.stat-val.dark{color:#3B3B98;}
+.stat-val.green{color:#1E293B;}
+.stat-val.amber{color:#64748B;}
+.stat-lbl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.6px;color:#94A3B8;margin-bottom:8px;}
+.section-title{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#1E293B;}
+.section-title span{color:#94A3B8;font-weight:400;}
+thead th{font-size:11px;font-weight:500;color:#94A3B8;}
+.level-legend{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.ll-item{display:flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;}
+.ll-dot{width:12px;height:12px;border-radius:50%;}
+.ll-num{font-size:10px;color:var(--charcoal3);margin-left:2px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.section-card{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;}
+.section-head{padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);}
+.section-body{padding:16px 20px;}
+.cert-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.cert-item:last-child{border-bottom:none;}
+.cert-icon{width:40px;height:40px;border-radius:8px;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cert-title{font-size:13px;font-weight:600;color:var(--charcoal);margin-bottom:3px;line-height:1.4;}
+.cert-meta{font-size:11px;color:var(--charcoal3);}
+.cert-type{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;text-transform:uppercase;margin-left:6px;}
+.ct-prof{background:var(--blue-bg);color:var(--brand-blue);}.ct-assoc{background:var(--teal-bg);color:var(--teal);}
+.cs-pill{display:inline-flex;align-items:center;gap:3px;border-radius:20px;padding:2px 8px;font-size:10px;font-weight:700;}
+.cs-accepted{background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;}
+.skill-group{margin-bottom:16px;}
+.skill-group-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;padding:4px 8px;border-radius:4px;}
+.sgt-l5{background:var(--green-bg);color:var(--green);}
+.sgt-l4{background:var(--teal-bg);color:var(--teal);}
+.sgt-l3{background:var(--blue-bg);color:var(--brand-blue);}
+.sgt-l2{background:var(--amber-bg);color:var(--amber);}
+.sgt-l1{background:var(--purple-bg);color:var(--purple);}
+.skill-item{display:flex;align-items:center;gap:10px;padding:5px 0;}
+.skill-name{font-size:12px;color:var(--charcoal);flex:1;}
+.skill-bar-bg{width:110px;height:6px;background:var(--border);border-radius:10px;overflow:hidden;flex-shrink:0;}
+.sb-fill{height:100%;border-radius:10px;}
+.sf-l5{background:var(--green);width:100%;}
+.sf-l4{background:var(--teal);width:80%;}
+.sf-l3{background:var(--brand-blue);width:60%;}
+.sf-l2{background:var(--amber);width:40%;}
+.sf-l1{background:var(--purple);width:20%;}
+.skill-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;flex-shrink:0;}
+.sb-l5{background:var(--green-bg);color:var(--green);}
+.sb-l4{background:var(--teal-bg);color:var(--teal);}
+.sb-l3{background:var(--blue-bg);color:var(--brand-blue);}
+.sb-l2{background:var(--amber-bg);color:var(--amber);}
+.sb-l1{background:var(--purple-bg);color:var(--purple);}
+.full-width{margin-bottom:18px;}
+.footnote{padding:12px 16px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--charcoal2);border-radius:6px;font-size:12px;color:var(--charcoal3);display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+
+/* Legacy token aliases */
+--teal:#0D9488;--teal-bg:#F0FDFA;--blue-bg:#EEF2FF;--blue:#3B3B98;
+
+/* ── Clickable cursors ───────────────────────── */
+.subnav-tab, .subnav a, [class*="subnav"] a,
+[class*="tab"], .project-link, .sb-link,
+.user-trigger, .dropdown-item, .back-link,
+.google-btn, [onclick], a { cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sb-brand"><div class="sb-logo-text">RAC <span>PeopleIQ</span></div><div class="sb-tagline">Resource Management Platform</div></div>
+      <nav class="sb-nav">
+        <div class="sb-section">My Workspace</div>
+        <a class="sb-link active" href="ess.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>My Dashboard</a>
+        <a class="sb-link" href="manager.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11c1.657 0 3-1.343 3-3s-1.343-3-3-3"/><path d="M19 17c1 .5 2 1.5 2 3H3c0-1.5 1-2.5 2-3"/><circle cx="9" cy="8" r="3"/><path d="M3 19c0-1.5 1-2.5 2-3h8c1 .5 2 1.5 2 3"/></svg>My Team</a>
+        <a class="sb-link" href="my-projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>My Projects</a>
+        <div class="sb-section">Operations</div>
+        <a class="sb-link" href="search-talent.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Search Talent</a>
+        <a class="sb-link" href="demand-pipeline.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 2 2 4-4"/></svg>Demand &amp; Pipeline</a>
+        <a class="sb-link" href="hiring.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>Hiring</a>
+            <style>
+      .sb-submenu { display: none; flex-direction: column; padding: 4px 12px 8px 32px; }
+      .sb-submenu.open { display: flex; }
+      .sb-sublink { font-size: 12px; color: #64748B; text-decoration: none; padding: 6px 12px; border-radius: 6px; margin-bottom: 2px; transition: all 0.15s; display: block; }
+      .sb-sublink:hover { color: #1E293B; background: #F8FAFC; }
+      .sb-sublink.active { color: #3B3B98; font-weight: 500; background: #EEF2FF; }
+      .sb-link.has-submenu { cursor: pointer; }
+    </style>
+    <div class="sb-section">Admin</div>
+    <div class="sb-link has-submenu" onclick="toggleSidebarMenu(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Admin Central
+      <svg class="sb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: auto; transition: transform 0.2s;"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="sb-submenu">
+      <a class="sb-sublink" id="sb-tab-tmpl" href="admin-central.html?tab=tmpl">Template Setup</a>
+      <a class="sb-sublink" id="sb-tab-projmaster" href="admin-central.html?tab=projmaster">Project Master</a>
+      <a class="sb-sublink" id="sb-tab-orgchart" href="admin-central.html?tab=orgchart">Org Chart</a>
+      <a class="sb-sublink" id="sb-tab-demand" href="admin-central.html?tab=demand">Demand Management</a>
+      <a class="sb-sublink" id="sb-tab-resign" href="admin-central.html?tab=resign">Resignation Management</a>
+      <a class="sb-sublink" id="sb-tab-budget" href="admin-central.html?tab=budget">Resource Budgeting</a>
+      <a class="sb-sublink" id="sb-tab-bench" href="admin-central.html?tab=bench">Resource Utilisation</a>
+      <a class="sb-sublink" id="sb-tab-overalloc" href="admin-central.html?tab=overalloc">Overallocation</a>
+    </div>
+    <script>
+      function toggleSidebarMenu(el) {
+         const submenu = el.nextElementSibling;
+         const chevron = el.querySelector('.sb-chevron');
+         if (submenu.classList.contains('open')) {
+             submenu.classList.remove('open');
+             if (chevron) chevron.style.transform = 'rotate(0deg)';
+         } else {
+             submenu.classList.add('open');
+             if (chevron) chevron.style.transform = 'rotate(180deg)';
+         }
+      }
+      
+      // Auto-open if we are in admin-central
+      window.addEventListener('DOMContentLoaded', () => {
+         if (window.location.pathname.includes('admin-central.html')) {
+             const sub = document.querySelector('.sb-submenu');
+             if (sub) {
+                 sub.classList.add('open');
+                 const chev = document.querySelector('.sb-chevron');
+                 if (chev) chev.style.transform = 'rotate(180deg)';
+             }
+         }
+      });
+    </script>
+        <a class="sb-link" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</a>
+        <a class="sb-link" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Reports</a>
+      </nav>
+      <div class="sb-bottom">
+        <div class="sb-bottom-row">
+          
+          <img src="RA_CoE_Logo.png" alt="RA CoE" class="sb-logo-img">
+        </div>
+      </div>
+    </aside>
+    <div class="main-area">
+      <div class="topbar">
+  <div class="topbar-left">
+    <span class="tb-page">My Dashboard</span>
+  </div>
+  <div class="topbar-right">
+    <span class="tb-sync">Last sync: 1:02 AM SGT</span>
+    <div class="user-menu" id="userMenu">
+      <div class="user-trigger" onclick="toggleUserMenu()">
+        <div class="user-avatar">SS</div>
+        <div class="user-info">
+          <div class="user-name">Satish Subramanian</div>
+          <div class="user-role">Practice Head · SG</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-icon"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-name">Satish Subramanian</div>
+          <div class="dropdown-email">satish.s@rollingarrays.com</div>
+          <div class="dropdown-role-badge">Practice Head</div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item" href="#">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          My Profile
+        </a>
+        <a class="dropdown-item" href="#">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item dropdown-signout" href="login.html" onclick="return confirm('Sign out of PeopleIQ?')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="subnav">
+        <div class="sub-tabs">
+          <a class="sub-tab" href="ess.html">My Capacity Dashboard</a>
+          <a class="sub-tab" href="projects.html">My Projects</a>
+          <a class="sub-tab active" href="skills.html">My Development</a>
+        </div>
+        
+      </div>
+      <div class="main-content">
+        <div class="main-wrap">
+          <div class="page-title">My Development</div>
+          <div class="page-subtitle">Certifications, skills and competency profile · Satish Subramanian · SG/RA27042</div>
+          <div class="level-legend">
+            <div class="ll-item" style="border-color:#9AE6B4"><div class="ll-dot" style="background:var(--green)"></div><span style="color:var(--green)">Expert</span><span class="ll-num">Level 5 — Highest</span></div>
+            <div class="ll-item" style="border-color:#81E6D9"><div class="ll-dot" style="background:#0D9488"></div><span style="color:#0D9488">Advanced</span><span class="ll-num">Level 4</span></div>
+            <div class="ll-item" style="border-color:#90CDF4"><div class="ll-dot" style="background:var(--brand-blue)"></div><span style="color:var(--brand-blue)">Consultant</span><span class="ll-num">Level 3</span></div>
+            <div class="ll-item" style="border-color:#F6E05E"><div class="ll-dot" style="background:var(--amber)"></div><span style="color:var(--amber)">Basic</span><span class="ll-num">Level 2</span></div>
+            <div class="ll-item" style="border-color:#D6BCFA"><div class="ll-dot" style="background:var(--purple)"></div><span style="color:var(--purple)">Associate</span><span class="ll-num">Level 1 — Entry</span></div>
+          </div>
+          <div class="two-col">
+            <div class="section-card">
+              <div class="section-head"><div class="section-title">My Certifications <span>· 3 Accepted</span></div></div>
+              <div class="section-body">
+                <div class="cert-item"><div class="cert-icon"></div><div style="flex:1"><div class="cert-title">SAP SuccessFactors Learning Management<span class="cert-type ct-prof">Professional</span></div><div class="cert-meta">SF – Learning Management · SAP · 24 Jul 2017</div></div><span class="cs-pill cs-accepted"> Accepted</span></div>
+                <div class="cert-item"><div class="cert-icon"></div><div style="flex:1"><div class="cert-title">SAP SuccessFactors Compensation<span class="cert-type ct-prof">Professional</span></div><div class="cert-meta">SF – Compensation · SAP · 01 Jan 2015</div></div><span class="cs-pill cs-accepted"> Accepted</span></div>
+                <div class="cert-item"><div class="cert-icon">️</div><div style="flex:1"><div class="cert-title">SAP SuccessFactors Variable Pay<span class="cert-type ct-assoc">Associate</span></div><div class="cert-meta">SF – Variable Pay · SAP · 02 Aug 2015</div></div><span class="cs-pill cs-accepted"> Accepted</span></div>
+              </div>
+            </div>
+            <div class="section-card">
+              <div class="section-head"><div class="section-title">PMO &amp; Soft Skills</div></div>
+              <div class="section-body">
+                <div class="skill-group">
+                  <div class="skill-group-title sgt-l5">⬤ Expert — Level 5 (Highest)</div>
+                  <div class="skill-item"><span class="skill-name">PMO – Anticipate Risk &amp; Plan</span><div class="skill-bar-bg"><div class="sb-fill sf-l5"></div></div><span class="skill-badge sb-l5">Expert</span></div>
+                  <div class="skill-item"><span class="skill-name">PMO – Problem Solving / Critical Thinking</span><div class="skill-bar-bg"><div class="sb-fill sf-l5"></div></div><span class="skill-badge sb-l5">Expert</span></div>
+                  <div class="skill-item"><span class="skill-name">PMO – Project Team Management</span><div class="skill-bar-bg"><div class="sb-fill sf-l5"></div></div><span class="skill-badge sb-l5">Expert</span></div>
+                  <div class="skill-item"><span class="skill-name">PMO – Stakeholders Mgmt (Customer)</span><div class="skill-bar-bg"><div class="sb-fill sf-l5"></div></div><span class="skill-badge sb-l5">Expert</span></div>
+                  <div class="skill-item"><span class="skill-name">SS – Leadership / Delegation</span><div class="skill-bar-bg"><div class="sb-fill sf-l5"></div></div><span class="skill-badge sb-l5">Expert</span></div>
+                  <div class="skill-item"><span class="skill-name">SS – Accountability / Ownership</span><div class="skill-bar-bg"><div class="sb-fill sf-l5"></div></div><span class="skill-badge sb-l5">Expert</span></div>
+                  <div class="skill-item"><span class="skill-name">SS – Oral &amp; Written Communication</span><div class="skill-bar-bg"><div class="sb-fill sf-l5"></div></div><span class="skill-badge sb-l5">Expert</span></div>
+                </div>
+                <div class="skill-group">
+                  <div class="skill-group-title sgt-l4">⬤ Advanced — Level 4</div>
+                  <div class="skill-item"><span class="skill-name">PMO – Manage Project Profitability</span><div class="skill-bar-bg"><div class="sb-fill sf-l4"></div></div><span class="skill-badge sb-l4">Advanced</span></div>
+                  <div class="skill-item"><span class="skill-name">SS – Coaching / Mentoring</span><div class="skill-bar-bg"><div class="sb-fill sf-l4"></div></div><span class="skill-badge sb-l4">Advanced</span></div>
+                  <div class="skill-item"><span class="skill-name">SS – Negotiation</span><div class="skill-bar-bg"><div class="sb-fill sf-l4"></div></div><span class="skill-badge sb-l4">Advanced</span></div>
+                  <div class="skill-item"><span class="skill-name">SS – Self Learning</span><div class="skill-bar-bg"><div class="sb-fill sf-l4"></div></div><span class="skill-badge sb-l4">Advanced</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="full-width">
+            <div class="section-card">
+              <div class="section-head"><div class="section-title">Functional Skills <span>· SAP SuccessFactors &amp; Related</span></div></div>
+              <div class="section-body" style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px">
+                <div>
+                  <div class="skill-group">
+                    <div class="skill-group-title sgt-l3">⬤ Consultant — Level 3</div>
+                    <div class="skill-item"><span class="skill-name">SF – EC Core</span><div class="skill-bar-bg"><div class="sb-fill sf-l3"></div></div><span class="skill-badge sb-l3">Consultant</span></div>
+                    <div class="skill-item"><span class="skill-name">SF – Performance Management</span><div class="skill-bar-bg"><div class="sb-fill sf-l3"></div></div><span class="skill-badge sb-l3">Consultant</span></div>
+                    <div class="skill-item"><span class="skill-name">SF – Succession Management</span><div class="skill-bar-bg"><div class="sb-fill sf-l3"></div></div><span class="skill-badge sb-l3">Consultant</span></div>
+                    <div class="skill-item"><span class="skill-name">SF – Variable Pay</span><div class="skill-bar-bg"><div class="sb-fill sf-l3"></div></div><span class="skill-badge sb-l3">Consultant</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="skill-group">
+                    <div class="skill-group-title sgt-l1">⬤ Associate — Level 1</div>
+                    <div class="skill-item"><span class="skill-name">SF – EC Benefits</span><div class="skill-bar-bg"><div class="sb-fill sf-l1"></div></div><span class="skill-badge sb-l1">Associate</span></div>
+                    <div class="skill-item"><span class="skill-name">SF – EC Time Off</span><div class="skill-bar-bg"><div class="sb-fill sf-l1"></div></div><span class="skill-badge sb-l1">Associate</span></div>
+                    <div class="skill-item"><span class="skill-name">SF – EC Timesheet</span><div class="skill-bar-bg"><div class="sb-fill sf-l1"></div></div><span class="skill-badge sb-l1">Associate</span></div>
+                    <div class="skill-item"><span class="skill-name">SF – Onboarding &amp; Offboarding</span><div class="skill-bar-bg"><div class="sb-fill sf-l1"></div></div><span class="skill-badge sb-l1">Associate</span></div>
+                    <div class="skill-item"><span class="skill-name">SF – Integration Center</span><div class="skill-bar-bg"><div class="sb-fill sf-l1"></div></div><span class="skill-badge sb-l1">Associate</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footnote"><span></span><span>Competency scale: <strong style="color:var(--green)">Expert (L5)</strong> → <strong style="color:#0D9488">Advanced (L4)</strong> → <strong style="color:var(--brand-blue)">Consultant (L3)</strong> → <strong style="color:var(--amber)">Basic (L2)</strong> → <strong style="color:var(--purple)">Associate (L1)</strong>. Green = highest proficiency. Data sourced from Rhombus (R1.0).</span></div>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <span>© 2026 Rolling Arrays Technologies Pte. Ltd.</span>
+        <span class="footer-divider">·</span>
+        <span>RAC PeopleIQ v1.0</span>
+        <span class="footer-divider">·</span>
+        <span>All rights reserved</span>
+      </footer>
+    </div>
+  </div>
+<script>
+function toggleUserMenu() {
+  const menu = document.getElementById('userMenu');
+  menu.classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  const menu = document.getElementById('userMenu');
+  if (menu && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>

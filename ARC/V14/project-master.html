@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAC PeopleIQ – Project Master</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CC0000;--red-light:#f9e6e6;--red-mid:#e8b0b0;--charcoal:#2D3748;--charcoal2:#4A5568;--charcoal3:#718096;--bg:#F7F8FA;--white:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E0;--green:#276749;--green2:#38A169;--green-bg:#F0FFF4;--amber:#B7791F;--amber2:#D69E2E;--amber-bg:#FFFBEB;--blue:#2B6CB0;--blue-bg:#EBF8FF;--purple:#6B46C1;--purple-bg:#FAF5FF;--shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--charcoal);font-size:14px;min-height:100vh;}
+.topnav{background:var(--white);border-bottom:2px solid var(--red);padding:0 20px;display:flex;align-items:center;height:58px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-md);}
+.nav-brand{display:flex;flex-direction:column;line-height:1.1;margin-right:24px;flex-shrink:0;}
+.nav-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--charcoal);}
+.nav-brand-name span{color:var(--red);}
+.nav-brand-sub{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--charcoal3);}
+.nav-divider{width:1px;height:32px;background:var(--border2);margin-right:20px;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:1px;flex:1;}
+.nav-link{padding:6px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--charcoal3);text-decoration:none;white-space:nowrap;}
+.nav-link:hover{color:var(--charcoal);background:var(--bg);}
+.nav-link.active{color:var(--red);background:var(--red-light);}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.coe-logo-wrap{display:flex;align-items:center;padding:4px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);}
+.coe-logo-wrap img{height:20px;}
+.nav-user{display:flex;align-items:center;gap:8px;}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.user-name{font-size:12px;font-weight:600;}
+.user-role{font-size:10px;color:var(--charcoal3);}
+.subnav{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;height:40px;position:sticky;top:58px;z-index:100;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--charcoal3);}
+.breadcrumb a{color:var(--charcoal3);text-decoration:none;}
+.breadcrumb a:hover{color:var(--red);}
+.breadcrumb strong{color:var(--charcoal);}
+.sub-tabs{display:flex;margin-left:32px;}
+.sub-tab{padding:0 18px;height:40px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--charcoal3);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+.sub-tab:hover{color:var(--charcoal);}
+.sub-tab.active{color:var(--red);border-bottom-color:var(--red);}
+.fy-badge{margin-left:auto;background:var(--charcoal);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.main-wrap{max-width:1280px;margin:0 auto;padding:24px 28px;}
+.page-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--charcoal);margin-bottom:3px;}
+.page-title span{color:var(--red);}
+.page-subtitle{font-size:13px;color:var(--charcoal3);margin-bottom:20px;}
+.sc{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);flex-wrap:wrap;gap:10px;}
+.st{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--charcoal);}
+.st span{color:var(--red);}
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;}
+.sv{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--charcoal);}
+.sv.green{color:var(--green);}.sv.red{color:var(--red);}.sv.amber{color:var(--amber);}.sv.blue{color:var(--blue);}
+.sl{font-size:11px;font-weight:600;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:5px;}
+.fb{display:flex;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border);background:#FAFBFC;flex-wrap:wrap;}
+.fi{padding:6px 11px;border:1px solid var(--border2);border-radius:6px;font-size:12px;font-family:'Barlow',sans-serif;color:var(--charcoal);background:var(--white);}
+.fi:focus{outline:none;border-color:var(--red);}
+.fi-btn{padding:6px 16px;background:var(--red);color:white;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;}
+.fi-rst{padding:6px 12px;background:var(--white);color:var(--charcoal3);border:1px solid var(--border2);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;}
+table.t{width:100%;border-collapse:collapse;}
+table.t thead th{text-align:left;padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--charcoal3);background:var(--bg);border-bottom:1px solid var(--border);}
+table.t tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+table.t tbody tr:last-child{border-bottom:none;}
+table.t tbody tr.clk:hover{background:#fff8f8;cursor:pointer;}
+table.t tbody td{padding:11px 12px;vertical-align:middle;font-size:13px;}
+.pill{display:inline-flex;align-items:center;gap:3px;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;}
+.pill-h{background:var(--red-light);color:var(--red);border:1px solid var(--red-mid);}
+.pill-m{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber2);}
+.pill-l{background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;}
+.pill-int{background:var(--purple-bg);color:var(--purple);border:1px solid #D6BCFA;}
+.pgn{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-top:1px solid var(--border);background:var(--bg);}
+.pgn-info{font-size:12px;color:var(--charcoal3);}
+.pgn-ctrl{display:flex;align-items:center;gap:6px;}
+.pb{padding:4px 10px;border:1px solid var(--border2);border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;background:var(--white);color:var(--charcoal3);}
+.pb:hover{border-color:var(--red);color:var(--red);}
+.pb.ap{background:var(--red);color:white;border-color:var(--red);}
+.pb:disabled{opacity:0.4;cursor:default;}
+.btn-s{padding:8px 14px;background:var(--white);color:var(--charcoal2);border:1.5px solid var(--border2);border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;}
+/* Detail sections */
+.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--border);}
+.detail-cell{padding:13px 18px;border-right:1px solid var(--border);}
+.detail-cell:last-child{border-right:none;}
+.dl{font-size:10px;font-weight:600;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;}
+.dv{font-size:13px;font-weight:600;color:var(--charcoal);}
+/* Comparison table */
+.cmp-table{width:100%;border-collapse:collapse;}
+.cmp-table th{text-align:center;padding:9px 10px;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--charcoal3);background:var(--bg);border:1px solid var(--border);}
+.cmp-table th.month-col{text-align:left;width:60px;}
+.cmp-table td{text-align:center;padding:9px 10px;border:1px solid var(--border);font-size:12px;font-weight:600;}
+.cmp-table td.month-col{text-align:left;font-weight:700;color:var(--charcoal2);}
+.cmp-table .total-row td{background:var(--bg);font-weight:800;font-size:13px;}
+.under{color:var(--amber);}
+.over{color:var(--red);background:var(--red-light);}
+.match{color:var(--green);}
+.no-data{color:var(--charcoal3);}
+.fn{padding:12px 16px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--charcoal2);border-radius:6px;font-size:12px;color:var(--charcoal3);display:flex;gap:8px;line-height:1.6;margin-top:4px;}
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-brand"><div class="nav-brand-name">RAC <span>PeopleIQ</span></div><div class="nav-brand-sub">Resource Management Platform</div></div>
+  <div class="nav-divider"></div>
+  <div class="nav-links">
+    <a class="nav-link" href="ess.html">My Dashboard</a>
+    <a class="nav-link" href="manager.html">My Team</a>
+    <a class="nav-link" href="my-projects.html">My Projects</a>
+    <a class="nav-link" href="search-talent.html">Search Talent</a>
+    <a class="nav-link" href="demand-pipeline.html">Demand &amp; Pipeline</a>
+    <a class="nav-link" href="analytics.html">Analytics</a>
+    <a class="nav-link active" href="admin-central.html">Admin Central</a>
+    <a class="nav-link" href="hiring.html">Hiring</a>
+    <a class="nav-link" href="reports.html">Reports</a>
+  </div>
+  <div class="nav-right">
+    <div class="coe-logo-wrap"><img src="RA_CoE_Logo.png" alt="RA CoE"></div>
+    <div class="nav-user"><div class="user-avatar">SS</div><div><div class="user-name">Satish Subramanian</div><div class="user-role">Practice Head · SF Practice · SG/RA27042</div></div></div>
+  </div>
+</nav>
+<div class="subnav">
+  <div class="breadcrumb"><a href="ess.html">Home</a> &rsaquo; <a href="admin-central.html">Admin Central</a> &rsaquo; <strong>Project Master</strong></div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" id="tab-list" onclick="showTab('list')">Project List</div>
+    <div class="sub-tab" id="tab-detail" onclick="showTab('detail')">Project Detail</div>
+  </div>
+  
+</div>
+<div class="main-wrap">
+
+<!-- TAB 1: PROJECT LIST -->
+<div class="tab-panel active" id="panel-list">
+  <div class="page-title">Project <span>Master</span></div>
+  <div class="page-subtitle">All active projects · Budgeted vs Allocated vs Timesheet Actuals · </div>
+
+  <!-- KPI strip -->
+  <div class="sc">
+    <div class="sh"><div class="st">Portfolio <span>·  Snapshot</span></div></div>
+    <div class="stat-strip">
+      <div class="stat-box"><div class="sl">Active Projects</div><div class="sv">16</div><div style="font-size:11px;color:var(--charcoal3);margin-top:4px">Billable + Internal</div></div>
+      <div class="stat-box"><div class="sl">Total Revenue (FY26)</div><div class="sv blue">SGD 4.95M</div><div style="font-size:11px;color:var(--charcoal3);margin-top:4px">Allocated value</div></div>
+      <div class="stat-box"><div class="sl">Timesheet Actuals (YTD)</div><div class="sv green">SGD 1.36M</div><div style="font-size:11px;color:var(--charcoal3);margin-top:4px">Jan–Mar 2026</div></div>
+      <div class="stat-box"><div class="sl"> High Risk</div><div class="sv red">2</div><div style="font-size:11px;color:var(--red);margin-top:4px">Cost overrun risk</div></div>
+      <div class="stat-box"><div class="sl">Sales Factor (Avg)</div><div class="sv amber">2.9x</div><div style="font-size:11px;color:var(--charcoal3);margin-top:4px">Target: 3.0x</div></div>
+    </div>
+  </div>
+
+  <!-- Project table -->
+  <div class="sc">
+    <div class="sh"><div class="st">Section 1 · <span>All Projects</span></div><div style="font-size:12px;color:var(--charcoal3)">Click a project to view Budgeted vs Allocated vs Actuals</div></div>
+    <div class="fb">
+      <input class="fi" style="width:180px" placeholder="Project code or customer...">
+      <select class="fi"><option>All Types</option><option>PMS — SF Services</option><option>PAM — AMS</option><option>PMT — T&M</option><option>Internal</option></select>
+      <select class="fi"><option>All PMs</option><option>Satish Subramanian</option><option>Krishnan D</option><option>Shubhangee .</option></select>
+      <select class="fi"><option>All Risk</option><option>High Risk</option><option>Medium Risk</option><option>Low Risk</option></select>
+      <button class="fi-btn">Apply</button><button class="fi-rst">Reset</button>
+    </div>
+    <table class="t">
+      <thead><tr>
+        <th>Project Code</th><th>Customer / Title</th><th style="width:70px">Type</th>
+        <th style="width:100px">PM</th><th style="width:90px">Duration</th>
+        <th style="width:110px">Allocated (FY26)</th><th style="width:110px">TS Actuals (YTD)</th>
+        <th style="width:95px">Sales Factor</th><th style="width:90px">Risk</th>
+      </tr></thead>
+      <tbody>
+        <tr class="clk" onclick="showDetail('astar')">
+          <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:var(--charcoal3)">ACC_AStar_SF_Impl</span></td>
+          <td><div style="font-weight:700;color:var(--red);cursor:pointer">ASTAR — Business Dev &amp; SF Implementation ↗</div><div style="font-size:11px;color:var(--charcoal3)">Agency for Science, Technology &amp; Research</div></td>
+          <td><span style="font-size:10px;font-weight:700;background:var(--blue-bg);color:var(--blue);border:1px solid #90CDF4;border-radius:4px;padding:2px 7px">PMS</span></td>
+          <td style="font-size:12px">Satish Subramanian</td>
+          <td style="font-size:12px">Jan 2024<br>→ Jan 2027</td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--blue)">SGD 2.37M</div><div style="font-size:10px;color:var(--charcoal3)">4,100 days</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--green)">SGD 1.36M</div><div style="font-size:10px;color:var(--charcoal3)">1,326 days · Jan–Mar</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--green)">3.1x</div><div style="font-size:10px;color:var(--green)"> Above target</div></td>
+          <td><span class="pill pill-l">● Low</span></td>
+        </tr>
+        <tr class="clk" onclick="showDetail('astar')">
+          <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:var(--charcoal3)">ACC_AStar_SF_CR</span></td>
+          <td><div style="font-weight:700;color:var(--red);cursor:pointer">ASTAR — CR Interface ODIN ↗</div><div style="font-size:11px;color:var(--charcoal3)">Change Request · Integration</div></td>
+          <td><span style="font-size:10px;font-weight:700;background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;border-radius:4px;padding:2px 7px">PAM</span></td>
+          <td style="font-size:12px">Satish Subramanian</td>
+          <td style="font-size:12px">May 2024<br>→ Apr 2026</td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--blue)">SGD 24K</div><div style="font-size:10px;color:var(--charcoal3)">48 days</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--red)">SGD 26K</div><div style="font-size:10px;color:var(--red)">Overrun · 108%</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--amber)">2.2x</div><div style="font-size:10px;color:var(--amber)"> Below target</div></td>
+          <td><span class="pill pill-h"> High</span></td>
+        </tr>
+        <tr class="clk" onclick="showDetail('astar')">
+          <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:var(--charcoal3)">ACC_Mindef_SF_T&amp;M1</span></td>
+          <td><div style="font-weight:700;color:var(--red);cursor:pointer">Mindef — Dedicated AMS Deployment ↗</div><div style="font-size:11px;color:var(--charcoal3)">Accenture SG · Ministry of Defence</div></td>
+          <td><span style="font-size:10px;font-weight:700;background:var(--amber-bg);color:var(--amber);border:1px solid #F6E05E;border-radius:4px;padding:2px 7px">PMT</span></td>
+          <td style="font-size:12px">Satish Subramanian</td>
+          <td style="font-size:12px">Sep 2025<br>→ Oct 2026</td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--blue)">SGD 330K</div><div style="font-size:10px;color:var(--charcoal3)">Ongoing</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--green)">SGD 132K</div><div style="font-size:10px;color:var(--green)">On track · 40%</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--green)">3.2x</div><div style="font-size:10px;color:var(--green)"> Above target</div></td>
+          <td><span class="pill pill-l">● Low</span></td>
+        </tr>
+        <tr class="clk" onclick="showDetail('astar')">
+          <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:var(--charcoal3)">GIC_SF_AMS</span></td>
+          <td><div style="font-weight:700;color:var(--red);cursor:pointer">GIC — AMS Fixed Fee Support ↗</div><div style="font-size:11px;color:var(--charcoal3)">Government Investment Corporation</div></td>
+          <td><span style="font-size:10px;font-weight:700;background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;border-radius:4px;padding:2px 7px">PAM</span></td>
+          <td style="font-size:12px">Shubhangee .</td>
+          <td style="font-size:12px">Jun 2023<br>→ May 2029</td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--blue)">SGD 180K</div><div style="font-size:10px;color:var(--charcoal3)">Annual retainer</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--green)">SGD 72K</div><div style="font-size:10px;color:var(--green)">On track</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--amber)">2.8x</div><div style="font-size:10px;color:var(--amber)"> Monitor</div></td>
+          <td><span class="pill pill-m"> Medium</span></td>
+        </tr>
+        <tr style="opacity:0.75">
+          <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:var(--charcoal3)">ProjectRAY</span></td>
+          <td><div style="font-weight:700;color:var(--charcoal2)">Internal RAC — Project RAY AI Delivery</div><div style="font-size:11px;color:var(--charcoal3)">Internal initiative</div></td>
+          <td><span style="font-size:10px;font-weight:700;background:var(--purple-bg);color:var(--purple);border:1px solid #D6BCFA;border-radius:4px;padding:2px 7px">Internal</span></td>
+          <td style="font-size:12px">Satish Subramanian</td>
+          <td style="font-size:12px">Jan 2026<br>→ Dec 2027</td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--purple)">Non-Billable</div><div style="font-size:10px;color:var(--charcoal3)">Cost centre</div></td>
+          <td><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--charcoal3)">—</div></td>
+          <td><div style="font-size:12px;color:var(--charcoal3)">N/A</div></td>
+          <td><span class="pill pill-int">Internal</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pgn">
+      <div class="pgn-info">Showing 1–5 of 16 projects</div>
+      <div class="pgn-ctrl"><button class="pb" disabled>« Prev</button><button class="pb ap">1</button><button class="pb">2</button><button class="pb">3</button><button class="pb">4</button><button class="pb">Next »</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: PROJECT DETAIL -->
+<div class="tab-panel" id="panel-detail">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn-s" onclick="showTab('list')" style="font-size:12px">← Back to Project List</button>
+    <div><div class="page-title" style="font-size:20px">ASTAR — <span>Business Dev &amp; SF Implementation</span></div>
+    <div style="font-size:12px;color:var(--charcoal3);margin-top:3px"><span style="font-family:monospace;font-weight:700">ACC_AStar_SF_Impl</span> · PMS · PM: Satish Subramanian · Jan 2024 → Jan 2027</div></div>
+    <span class="pill pill-l" style="margin-left:auto">● Low Risk</span>
+  </div>
+
+  <!-- Project KPIs -->
+  <div class="sc">
+    <div class="sh"><div class="st">Project <span>· Financial Summary · </span></div></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-bottom:1px solid var(--border)">
+      <div class="detail-cell"><div class="dl">Total Revenue (FY26)</div><div class="dv" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--blue)">SGD 4.95M</div><div style="font-size:10px;color:var(--charcoal3)">Full project value</div></div>
+      <div class="detail-cell"><div class="dl">Budgeted Cost (FY26)</div><div class="dv" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800">SGD 2.49M</div><div style="font-size:10px;color:var(--charcoal3)">+5% vs allocation</div></div>
+      <div class="detail-cell"><div class="dl">Allocated Cost (FY26)</div><div class="dv" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--blue)">SGD 2.37M</div><div style="font-size:10px;color:var(--charcoal3)">4,100 days</div></div>
+      <div class="detail-cell"><div class="dl">TS Actuals YTD (Jan–Mar)</div><div class="dv" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--green)">SGD 1.36M</div><div style="font-size:10px;color:var(--charcoal3)">1,326 days</div></div>
+      <div class="detail-cell"><div class="dl">Contribution Margin</div><div class="dv" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--green)">52.1%</div><div style="font-size:10px;color:var(--green)"> Healthy</div></div>
+      <div class="detail-cell" style="border-right:none"><div class="dl">Sales Factor</div><div class="dv" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--green)">3.1x</div><div style="font-size:10px;color:var(--green)"> Above 3.0x target</div></div>
+    </div>
+  </div>
+
+  <!-- Budget vs Allocated vs Timesheet -->
+  <div class="sc">
+    <div class="sh">
+      <div class="st">Section 2 · <span>Budgeted vs Allocated vs Timesheet Actuals</span></div>
+      <div style="display:flex;gap:10px;font-size:11px;color:var(--charcoal3);align-items:center">
+        <span style="font-weight:700;color:var(--charcoal)">Legend:</span>
+        <span style="background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:2px 7px">Budgeted</span>
+        <span style="background:var(--blue-bg);border:1px solid #90CDF4;border-radius:4px;padding:2px 7px;color:var(--blue)">Allocated</span>
+        <span style="background:var(--green-bg);border:1px solid #9AE6B4;border-radius:4px;padding:2px 7px;color:var(--green)">TS Actuals</span>
+        <span style="background:var(--red-light);border:1px solid var(--red-mid);border-radius:4px;padding:2px 7px;color:var(--red)">Overrun</span>
+      </div>
+    </div>
+    <div style="padding:16px 20px;overflow-x:auto">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th class="month-col">Month</th>
+            <th style="background:#F7FAFC">Budg. Days</th>
+            <th style="background:var(--blue-bg);color:var(--blue)">Alloc. Days</th>
+            <th style="background:var(--green-bg);color:var(--green)">TS Days</th>
+            <th style="background:#F7FAFC">Budg. SGD</th>
+            <th style="background:var(--blue-bg);color:var(--blue)">Alloc. SGD</th>
+            <th style="background:var(--green-bg);color:var(--green)">TS SGD</th>
+            <th>Alloc vs Budg</th>
+            <th>TS vs Alloc</th>
+            <th>Burn %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Real data M1-M3 have timesheet, M4+ only allocation -->
+          <tr><td class="month-col">Jan 2026</td><td>607</td><td style="color:var(--blue);font-weight:700">578</td><td style="color:var(--green);font-weight:700">449</td><td>350,235</td><td style="color:var(--blue)">340,650</td><td style="color:var(--green)">259,073</td><td class="under">▼ −29 days</td><td class="under">▼ −129 days</td><td class="under">76.1%</td></tr>
+          <tr><td class="month-col">Feb 2026</td><td>607</td><td style="color:var(--blue);font-weight:700">578</td><td style="color:var(--green);font-weight:700">489</td><td>350,235</td><td style="color:var(--blue)">340,650</td><td style="color:var(--green)">282,153</td><td class="under">▼ −29 days</td><td class="under">▼ −89 days</td><td class="under">84.6%</td></tr>
+          <tr><td class="month-col">Mar 2026</td><td>607</td><td style="color:var(--blue);font-weight:700">578</td><td style="color:var(--green);font-weight:700">388</td><td>350,235</td><td style="color:var(--blue)">340,650</td><td style="color:var(--green)">223,876</td><td class="under">▼ −29 days</td><td class="under">▼ −190 days</td><td class="under">67.1%</td></tr>
+          <tr style="background:#FAFBFC"><td class="month-col" style="color:var(--charcoal3)">Apr 2026</td><td>561</td><td style="color:var(--blue);font-weight:700">534</td><td class="no-data">—</td><td>323,693</td><td style="color:var(--blue)">304,350</td><td class="no-data">—</td><td class="under">▼ −27 days</td><td class="no-data">Pending</td><td class="no-data">—</td></tr>
+          <tr style="background:#FAFBFC"><td class="month-col" style="color:var(--charcoal3)">May 2026</td><td>445</td><td style="color:var(--blue);font-weight:700">424</td><td class="no-data">—</td><td>256,762</td><td style="color:var(--blue)">250,890</td><td class="no-data">—</td><td class="under">▼ −21 days</td><td class="no-data">Pending</td><td class="no-data">—</td></tr>
+          <tr style="background:#FAFBFC"><td class="month-col" style="color:var(--charcoal3)">Jun 2026</td><td>219</td><td style="color:var(--blue);font-weight:700">209</td><td class="no-data">—</td><td>126,361</td><td style="color:var(--blue)">117,590</td><td class="no-data">—</td><td class="under">▼ −10 days</td><td class="no-data">Pending</td><td class="no-data">—</td></tr>
+          <tr style="background:#FAFBFC"><td class="month-col" style="color:var(--charcoal3)">Jul 2026</td><td>219</td><td style="color:var(--blue);font-weight:700">209</td><td class="no-data">—</td><td>126,361</td><td style="color:var(--blue)">117,590</td><td class="no-data">—</td><td class="under">▼ −10 days</td><td class="no-data">Pending</td><td class="no-data">—</td></tr>
+          <tr style="background:#FAFBFC"><td class="month-col" style="color:var(--charcoal3)">Aug–Dec</td><td>1,040</td><td style="color:var(--blue);font-weight:700">990</td><td class="no-data">—</td><td>600,070</td><td style="color:var(--blue)">553,300</td><td class="no-data">—</td><td class="under">▼ −50 days</td><td class="no-data">Pending</td><td class="no-data">—</td></tr>
+          <tr class="total-row">
+            <td class="month-col"> Total</td>
+            <td>4,305</td>
+            <td style="color:var(--blue);font-weight:800">4,100</td>
+            <td style="color:var(--green);font-weight:800">1,326</td>
+            <td style="font-weight:800">2,483,952</td>
+            <td style="color:var(--blue);font-weight:800">2,365,670</td>
+            <td style="color:var(--green);font-weight:800">765,102</td>
+            <td class="under">▼ −205 days</td>
+            <td class="no-data">Jan–Mar only</td>
+            <td class="match">32.3% YTD</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;padding:10px 14px;background:var(--amber-bg);border:1px solid var(--amber2);border-radius:6px;font-size:12px;color:var(--amber);font-weight:600">
+         Timesheet burn pace Jan–Mar: avg 442 days/month vs budgeted 607 days/month (72.8%). If pace continues,  timesheet total ≈ 5,304 days — <strong style="color:var(--green)">above allocation (4,100)</strong>. Monitor closely from Q2.
+      </div>
+    </div>
+  </div>
+
+  <div class="fn"><span></span><span><strong>Sales Factor = Revenue ÷ Delivery Cost.</strong> Target ≥3.0x for 50–60% contribution margin. <strong>Budgeted</strong> = template/approved cost model +5% buffer. <strong>Allocated</strong> = actual resource allocation from R1.0. <strong>TS Actuals</strong> = approved timesheet hours ÷ 8. Timesheet data only available for Jan–Mar 2026 at time of report.</span></div>
+</div>
+
+</div><!-- /main-wrap -->
+<script>
+function showTab(t){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sub-tab').forEach(s=>s.classList.remove('active'));
+  document.getElementById('panel-'+t).classList.add('active');
+  document.getElementById('tab-'+t).classList.add('active');
+}
+function showDetail(id){showTab('detail');}
+</script>
+</body>
+</html>

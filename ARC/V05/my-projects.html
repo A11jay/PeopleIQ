@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAC PeopleIQ – My Projects (PM View)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CC0000;--red-light:#f9e6e6;--red-mid:#e8b0b0;--charcoal:#2D3748;--charcoal2:#4A5568;--charcoal3:#718096;--bg:#F7F8FA;--white:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E0;--green:#276749;--green2:#38A169;--green-bg:#F0FFF4;--amber:#B7791F;--amber2:#D69E2E;--amber-bg:#FFFBEB;--blue:#2B6CB0;--blue-bg:#EBF8FF;--purple:#6B46C1;--purple-bg:#FAF5FF;--shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--charcoal);min-height:100vh;font-size:14px;}
+.topnav{background:var(--white);border-bottom:2px solid var(--red);padding:0 28px;display:flex;align-items:center;height:58px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-md);}
+.nav-brand{display:flex;flex-direction:column;line-height:1.1;margin-right:36px;flex-shrink:0;}
+.nav-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--charcoal);}
+.nav-brand-name span{color:var(--red);}
+.nav-brand-sub{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--charcoal3);}
+.nav-divider{width:1px;height:32px;background:var(--border2);margin-right:28px;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;}
+.nav-link{padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;color:var(--charcoal3);text-decoration:none;display:inline-block;}
+.nav-link:hover{color:var(--charcoal);background:var(--bg);}
+.nav-link.active{color:var(--red);background:var(--red-light);}
+.nav-right{display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.coe-logo-wrap{display:flex;align-items:center;padding:4px 10px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);}
+.coe-logo-wrap img{height:22px;width:auto;}
+.nav-user{display:flex;align-items:center;gap:8px;padding:4px 10px;}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.user-name{font-size:13px;font-weight:600;color:var(--charcoal);}
+.user-role{font-size:11px;color:var(--charcoal3);}
+.subnav{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;height:40px;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--charcoal3);}
+.breadcrumb a{color:var(--charcoal3);text-decoration:none;}
+.breadcrumb a:hover{color:var(--red);}
+.breadcrumb strong{color:var(--charcoal);}
+.sub-tabs{display:flex;margin-left:32px;}
+.sub-tab{padding:0 18px;height:40px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--charcoal3);text-decoration:none;border-bottom:2px solid transparent;cursor:pointer;}
+.sub-tab:hover{color:var(--charcoal);}
+.sub-tab.active{color:var(--red);border-bottom-color:var(--red);}
+.fy-badge{margin-left:auto;background:var(--charcoal);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.main-wrap{max-width:1280px;margin:0 auto;padding:24px 28px;}
+.page-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--charcoal);margin-bottom:3px;}
+.page-title span{color:var(--red);}
+.page-subtitle{font-size:13px;color:var(--charcoal3);margin-bottom:18px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--charcoal3);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:16px;padding:6px 0;}
+.back-btn:hover{color:var(--red);}
+.section-card{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--charcoal);}
+.section-title span{color:var(--red);}
+table{width:100%;border-collapse:collapse;}
+thead th{text-align:left;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--charcoal3);background:var(--bg);border-bottom:1px solid var(--border);}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#fff8f8;cursor:pointer;}
+tbody td{padding:12px 14px;vertical-align:middle;}
+.proj-link{font-weight:700;color:var(--red);text-decoration:underline dotted;cursor:pointer;font-size:13px;}
+.proj-link:hover{color:var(--charcoal);}
+.proj-code{font-size:11px;color:var(--charcoal3);font-family:monospace;margin-top:2px;}
+.risk-high{display:inline-flex;align-items:center;gap:4px;background:var(--red-light);color:var(--red);border:1px solid var(--red-mid);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;}
+.risk-med{display:inline-flex;align-items:center;gap:4px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber2);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;}
+.risk-low{display:inline-flex;align-items:center;gap:4px;background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;}
+.rev-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;text-transform:uppercase;}
+.rt-pam{background:var(--blue-bg);color:var(--blue);}
+.rt-pms{background:var(--green-bg);color:var(--green);}
+.rt-pmt{background:var(--amber-bg);color:var(--amber);}
+.rt-int{background:var(--purple-bg);color:var(--purple);}
+.money-val{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--charcoal);}
+.money-val.green{color:var(--green);}
+.money-val.amber{color:var(--amber);}
+.money-val.red{color:var(--red);}
+/* Detail card */
+.detail-card{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:20px;margin-bottom:22px;}
+.detail-card-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.detail-card-title span{color:var(--red);}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.detail-col{display:flex;flex-direction:column;gap:12px;}
+.detail-label{font-size:11px;font-weight:600;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px;}
+.detail-value{font-size:13px;font-weight:600;color:var(--charcoal);}
+.detail-value.red{color:var(--red);}
+.detail-value.green{color:var(--green);}
+.detail-value.amber{color:var(--amber);}
+/* Allocation grid */
+.alloc-grid-wrap{overflow-x:auto;}
+.alloc-grid{border-collapse:collapse;min-width:960px;width:100%;}
+.alloc-grid th{text-align:center;padding:8px 4px;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--charcoal3);background:var(--bg);border:1px solid var(--border);}
+.alloc-grid th.name-col{text-align:left;min-width:180px;}
+.alloc-grid .max-row td{font-size:10px;color:var(--charcoal3);text-align:center;background:#f0f4f8;border:1px solid var(--border);padding:4px;}
+.alloc-grid .max-row td.name-col{text-align:left;font-weight:600;padding-left:14px;}
+.alloc-grid td{text-align:center;padding:8px 4px;border:1px solid var(--border);font-size:12px;font-weight:600;}
+.alloc-grid td.name-col{text-align:left;padding-left:14px;font-size:12px;}
+.alloc-grid .total-row td{background:var(--bg);font-weight:700;font-size:13px;}
+.cell-sg{color:var(--green);}
+.cell-in{color:var(--blue);}
+.cell-over{color:var(--red);background:var(--red-light);}
+.cell-empty{color:var(--charcoal3);}
+.filter-input{padding:7px 12px;border:1px solid var(--border2);border-radius:6px;font-size:12px;font-family:'Barlow',sans-serif;color:var(--charcoal);background:var(--white);}
+.filter-input:focus{outline:none;border-color:var(--red);}
+.footnote{padding:12px 16px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--charcoal2);border-radius:6px;font-size:12px;color:var(--charcoal3);display:flex;align-items:flex-start;gap:8px;line-height:1.6;margin-top:4px;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-brand"><div class="nav-brand-name">RAC <span>PeopleIQ</span></div><div class="nav-brand-sub">Resource Management Platform</div></div>
+  <div class="nav-divider"></div>
+  <div class="nav-links">
+    <a class="nav-link" href="ess.html">My Dashboard</a>
+    <a class="nav-link" href="manager.html">My Team</a>
+    <a class="nav-link active" href="my-projects.html">My Projects</a>
+    <a class="nav-link" href="search-talent.html">Search Talent</a>
+    <a class="nav-link" href="admin.html">Admin</a>
+  </div>
+  <div class="nav-right">
+    <div class="coe-logo-wrap"><img src="RA_CoE_Logo.png" alt="RA CoE"></div>
+    <div class="nav-user"><div class="user-avatar">SS</div><div><div class="user-name">Satish Subramanian</div><div class="user-role">Practice Head · SF Practice · Singapore</div></div></div>
+  </div>
+</nav>
+<div class="subnav">
+  <div class="breadcrumb"><a href="ess.html">Home</a> &rsaquo; <strong>My Projects</strong></div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" id="tab-dashboard" onclick="showTab('dashboard')">Project Dashboard</div>
+    <div class="sub-tab" id="tab-project" onclick="showTab('project')">Project Information</div>
+  </div>
+  
+</div>
+
+<div class="main-wrap">
+
+<!-- ═══ TAB 1: PROJECT DASHBOARD ═══ -->
+<div class="tab-panel active" id="panel-dashboard">
+  <div class="page-title">My <span>Projects</span></div>
+  <div class="page-subtitle">Project Manager / Customer Success Manager View · Satish Subramanian · </div>
+
+  <div class="section-card">
+    <div class="section-head"><div class="section-title">My Projects <span>· Active & Recent</span></div></div>
+    <table>
+      <thead>
+        <tr><th>Customer / Project</th><th>Type</th><th>Project Manager</th><th>Start Date</th><th>End Date</th><th>Revenue (SGD)</th><th>Allocation (SGD)</th><th>Cost Incurred to Date</th><th>Profitability Risk</th></tr>
+      </thead>
+      <tbody>
+        <tr onclick="showProject('astar-impl')">
+          <td>
+            <div class="proj-link">Business Dev & SF Impl — ASTAR</div>
+            <div class="proj-code">ACC_AStar_SF_Impl</div>
+          </td>
+          <td><span class="rev-tag rt-pms">PMS</span></td>
+          <td style="font-size:13px;font-weight:500">Satish Subramanian</td>
+          <td style="font-size:12px">01 Jan 2024</td>
+          <td style="font-size:12px">31 Jan 2027</td>
+          <td><div class="money-val green">4,950,000</div></td>
+          <td><div class="money-val">4,125,000</div></td>
+          <td><div class="money-val amber">2,310,000</div></td>
+          <td><span class="risk-low">● Low Risk</span></td>
+        </tr>
+        <tr onclick="showProject('astar-ams')">
+          <td>
+            <div class="proj-link">AMS Fixed Fee Support — ASTAR</div>
+            <div class="proj-code">ACC_AStar_SF_AMS1</div>
+          </td>
+          <td><span class="rev-tag rt-pam">PAM</span></td>
+          <td style="font-size:13px;font-weight:500">Jitesh Gandhi</td>
+          <td style="font-size:12px">01 Feb 2026</td>
+          <td style="font-size:12px">31 Dec 2026</td>
+          <td><div class="money-val green">180,000</div></td>
+          <td><div class="money-val">162,000</div></td>
+          <td><div class="money-val amber">72,000</div></td>
+          <td><span class="risk-med">● Medium Risk</span></td>
+        </tr>
+        <tr onclick="showProject('astar-cr')">
+          <td>
+            <div class="proj-link">CR — Interface ODIN for ASTAR</div>
+            <div class="proj-code">ACC_AStar_SF_CR</div>
+          </td>
+          <td><span class="rev-tag rt-pam">PAM</span></td>
+          <td style="font-size:13px;font-weight:500">Satish Subramanian</td>
+          <td style="font-size:12px">04 May 2024</td>
+          <td style="font-size:12px">30 Apr 2026</td>
+          <td><div class="money-val green">120,000</div></td>
+          <td><div class="money-val">96,000</div></td>
+          <td><div class="money-val red">108,000</div></td>
+          <td><span class="risk-high"> High Risk</span></td>
+        </tr>
+        <tr onclick="showProject('mindef')">
+          <td>
+            <div class="proj-link">Dedicated AMS Deployment — Mindef</div>
+            <div class="proj-code">ACC_Mindef_SF_T&M1</div>
+          </td>
+          <td><span class="rev-tag rt-pmt">PMT</span></td>
+          <td style="font-size:13px;font-weight:500">Satish Subramanian</td>
+          <td style="font-size:12px">01 Sep 2025</td>
+          <td style="font-size:12px">31 Oct 2026</td>
+          <td><div class="money-val green">330,000</div></td>
+          <td><div class="money-val">297,000</div></td>
+          <td><div class="money-val green">132,000</div></td>
+          <td><span class="risk-low">● Low Risk</span></td>
+        </tr>
+        <tr onclick="showProject('ray')">
+          <td>
+            <div class="proj-link">AI-Native Delivery Transformation</div>
+            <div class="proj-code">ProjectRAY</div>
+          </td>
+          <td><span class="rev-tag rt-int">Internal</span></td>
+          <td style="font-size:13px;font-weight:500">Satish Subramanian</td>
+          <td style="font-size:12px">01 Jan 2026</td>
+          <td style="font-size:12px">31 Dec 2027</td>
+          <td><div class="money-val" style="color:var(--charcoal3)">—</div></td>
+          <td><div class="money-val" style="color:var(--charcoal3)">—</div></td>
+          <td><div class="money-val" style="color:var(--charcoal3)">—</div></td>
+          <td><span style="font-size:12px;color:var(--charcoal3)">Internal</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnote"><span></span><span><strong>Profitability Risk</strong> is flagged as High if allocated cost exceeds budget OR cost incurred to date is trending above expected pace. Click any project to view full details. Revenue and cost figures are in SGD. Data sourced from Rhombus (R1.0).</span></div>
+</div>
+
+<!-- ═══ TAB 2: PROJECT INFORMATION ═══ -->
+<div class="tab-panel" id="panel-project">
+  <div class="back-btn" onclick="showTab('dashboard')">← Back to Project Dashboard</div>
+  <div class="page-title">Project <span>Information</span></div>
+  <div class="page-subtitle">Business Development & SF Implementation — A*STAR &nbsp;|&nbsp; ACC_AStar_SF_Impl</div>
+
+  <!-- Section 1: Project Information -->
+  <div class="detail-card">
+    <div class="detail-card-title">Section 1 · <span>Project Information</span></div>
+    <div class="detail-grid">
+      <div class="detail-col">
+        <div><div class="detail-label">Project Code</div><div class="detail-value">ACC_AStar_SF_Impl</div></div>
+        <div><div class="detail-label">Project Title</div><div class="detail-value">Business Dev & SF Implementation</div></div>
+        <div><div class="detail-label">Customer</div><div class="detail-value">ASTAR (Singapore)</div></div>
+        <div><div class="detail-label">Revenue Type</div><div class="detail-value"><span class="rev-tag rt-pms">PMS — SF Services</span></div></div>
+        <div><div class="detail-label">Project Status</div><div class="detail-value green">● Active</div></div>
+      </div>
+      <div class="detail-col">
+        <div><div class="detail-label">Project Manager</div><div class="detail-value">Satish Subramanian</div></div>
+        <div><div class="detail-label">Project Director</div><div class="detail-value">Satish Subramanian</div></div>
+        <div><div class="detail-label">Start Date</div><div class="detail-value">01 Jan 2024</div></div>
+        <div><div class="detail-label">End Date</div><div class="detail-value">31 Jan 2027</div></div>
+        <div><div class="detail-label">Country</div><div class="detail-value">Singapore</div></div>
+      </div>
+      <div class="detail-col">
+        <div><div class="detail-label">Total Revenue (SGD)</div><div class="detail-value green">4,950,000</div></div>
+        <div><div class="detail-label">Total Allocation (SGD)</div><div class="detail-value">4,125,000</div></div>
+        <div><div class="detail-label">Cost Incurred to Date (SGD)</div><div class="detail-value amber">2,310,000</div></div>
+        <div><div class="detail-label">Profitability Risk</div><div class="detail-value green"><span class="risk-low">● Low Risk</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Current Allocation -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-title">Section 2 · <span>Current Allocation</span></div>
+      <div style="display:flex;gap:8px">
+        <select class="filter-input" style="font-size:12px;padding:4px 8px"><option>All Countries</option><option>Singapore</option><option>India</option><option>Philippines</option></select>
+        <select class="filter-input" style="font-size:12px;padding:4px 8px"><option>All Positions</option><option>Senior Consultant</option><option>Consultant</option><option>Associate Consultant</option></select>
+      </div>
+    </div>
+    <div style="padding:16px 20px">
+      <div class="alloc-grid-wrap">
+        <table class="alloc-grid">
+          <thead>
+            <tr>
+              <th class="name-col">Resource</th>
+              <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- SG max -->
+            <tr class="max-row">
+              <td class="name-col">Max days — Singapore</td>
+              <td>21</td><td>18</td><td>22</td><td>21</td><td>19</td><td>22</td><td>23</td><td>21</td><td>22</td><td>22</td><td>21</td><td>22</td><td>254</td>
+            </tr>
+            <!-- IN max -->
+            <tr class="max-row">
+              <td class="name-col">Max days — India</td>
+              <td>20</td><td>20</td><td>19</td><td>21</td><td>19</td><td>22</td><td>23</td><td>21</td><td>21</td><td>20</td><td>19</td><td>22</td><td>247</td>
+            </tr>
+            <!-- Resources -->
+            <tr>
+              <td class="name-col"><div style="font-weight:600">Satish Subramanian</div><div style="font-size:10px;color:var(--charcoal3)">Practice Head · Singapore</div></td>
+              <td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-sg">11</td><td class="cell-sg">11</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td style="font-weight:700;color:var(--green)">88</td>
+            </tr>
+            <tr>
+              <td class="name-col"><div style="font-weight:600">Anthony Chong Qi Hui</div><div style="font-size:10px;color:var(--charcoal3)">Associate Consultant · Singapore</div></td>
+              <td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td style="font-weight:700;color:var(--green)">110</td>
+            </tr>
+            <tr>
+              <td class="name-col"><div style="font-weight:600">Carissa Cheong</div><div style="font-size:10px;color:var(--charcoal3)">Senior Consultant · Singapore</div></td>
+              <td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-sg">22</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td style="font-weight:700;color:var(--green)">88</td>
+            </tr>
+            <tr>
+              <td class="name-col"><div style="font-weight:600">Abhay Awale</div><div style="font-size:10px;color:var(--charcoal3)">Senior Consultant · India</div></td>
+              <td class="cell-in">11</td><td class="cell-in">11</td><td class="cell-in">11</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td class="cell-empty">—</td><td style="font-weight:700;color:var(--blue)">33</td>
+            </tr>
+            <tr>
+              <td class="name-col"><div style="font-weight:600">Tripurari Tiwari</div><div style="font-size:10px;color:var(--charcoal3)">Senior Consultant · India</div></td>
+              <td class="cell-in">22</td><td class="cell-in">22</td><td class="cell-in">22</td><td class="cell-in">22</td><td class="cell-in">22</td><td class="cell-in">11</td><td class="cell-in">11</td><td class="cell-in">11</td><td class="cell-in">11</td><td class="cell-in">11</td><td class="cell-in">11</td><td class="cell-in">11</td><td style="font-weight:700;color:var(--blue)">187</td>
+            </tr>
+            <!-- Total row -->
+            <tr class="total-row">
+              <td class="name-col" style="font-weight:700">Monthly Total</td>
+              <td>99</td><td>99</td><td>99</td><td>77</td><td>55</td><td>11</td><td>11</td><td>11</td><td>11</td><td>11</td><td>11</td><td>11</td><td style="font-weight:800;color:var(--green)">506</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--charcoal3)">
+         Red = allocation exceeds country monthly maximum &nbsp;|&nbsp;  Green = Singapore resource &nbsp;|&nbsp;  Blue = India resource &nbsp;|&nbsp; — = not allocated this month
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span></span><span>Resource allocation data sourced from Rhombus (R1.0). Each country's monthly maximum is based on working days excluding weekends and local public holidays. To request additional resources, contact RAC Central Resource Management Team.</span></div>
+</div>
+
+</div>
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+function showProject(name) { showTab('project'); }
+</script>
+</body>
+</html>

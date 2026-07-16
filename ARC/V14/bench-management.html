@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAC PeopleIQ – Bench Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CC0000;--red-light:#f9e6e6;--red-mid:#e8b0b0;--charcoal:#2D3748;--charcoal2:#4A5568;--charcoal3:#718096;--bg:#F7F8FA;--white:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E0;--green:#276749;--green2:#38A169;--green-bg:#F0FFF4;--amber:#B7791F;--amber2:#D69E2E;--amber-bg:#FFFBEB;--blue:#2B6CB0;--blue-bg:#EBF8FF;--purple:#6B46C1;--purple-bg:#FAF5FF;--shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.08);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--charcoal);font-size:14px;min-height:100vh;}
+.topnav{background:var(--white);border-bottom:2px solid var(--red);padding:0 20px;display:flex;align-items:center;height:58px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-md);}
+.nav-brand{display:flex;flex-direction:column;line-height:1.1;margin-right:24px;flex-shrink:0;}
+.nav-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--charcoal);}
+.nav-brand-name span{color:var(--red);}
+.nav-brand-sub{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--charcoal3);}
+.nav-divider{width:1px;height:32px;background:var(--border2);margin-right:20px;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:1px;flex:1;}
+.nav-link{padding:6px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--charcoal3);text-decoration:none;white-space:nowrap;}
+.nav-link:hover{color:var(--charcoal);background:var(--bg);}
+.nav-link.active{color:var(--red);background:var(--red-light);}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.coe-logo-wrap{display:flex;align-items:center;padding:4px 8px;border:1px solid var(--border2);border-radius:6px;background:var(--bg);}
+.coe-logo-wrap img{height:20px;}
+.nav-user{display:flex;align-items:center;gap:8px;}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.user-name{font-size:12px;font-weight:600;}.user-role{font-size:10px;color:var(--charcoal3);}
+.subnav{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;height:40px;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--charcoal3);}
+.breadcrumb a{color:var(--charcoal3);text-decoration:none;}
+.breadcrumb strong{color:var(--charcoal);}
+.fy-badge{margin-left:auto;background:var(--charcoal);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.main-wrap{max-width:1280px;margin:0 auto;padding:24px 28px;}
+.page-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--charcoal);margin-bottom:3px;}
+.page-title span{color:var(--red);}
+.page-subtitle{font-size:13px;color:var(--charcoal3);margin-bottom:20px;}
+.sc{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--bg);flex-wrap:wrap;gap:10px;}
+.st{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--charcoal);}
+.st span{color:var(--red);}
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;}
+.sv{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--charcoal);}
+.sv.green{color:var(--green);}.sv.red{color:var(--red);}.sv.amber{color:var(--amber);}.sv.blue{color:var(--blue);}
+.sl{font-size:11px;font-weight:600;color:var(--charcoal3);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:5px;}
+.fb{display:flex;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border);background:#FAFBFC;flex-wrap:wrap;}
+.fi{padding:6px 11px;border:1px solid var(--border2);border-radius:6px;font-size:12px;font-family:'Barlow',sans-serif;color:var(--charcoal);background:var(--white);}
+.fi:focus{outline:none;border-color:var(--red);}
+.fi-btn{padding:6px 16px;background:var(--red);color:white;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;}
+.fi-rst{padding:6px 12px;background:var(--white);color:var(--charcoal3);border:1px solid var(--border2);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;}
+table.t{width:100%;border-collapse:collapse;}
+table.t thead th{text-align:left;padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--charcoal3);background:var(--bg);border-bottom:1px solid var(--border);}
+table.t tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+table.t tbody tr:last-child{border-bottom:none;}
+table.t tbody td{padding:11px 12px;vertical-align:middle;font-size:13px;}
+.pill{display:inline-flex;align-items:center;gap:3px;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;}
+.pill-full{background:var(--red-light);color:var(--red);border:1px solid var(--red-mid);}
+.pill-hi{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber2);}
+.pill-lo{background:var(--blue-bg);color:var(--blue);border:1px solid #90CDF4;}
+.pgn{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-top:1px solid var(--border);background:var(--bg);}
+.pgn-info{font-size:12px;color:var(--charcoal3);}
+.pgn-ctrl{display:flex;align-items:center;gap:6px;}
+.pb{padding:4px 10px;border:1px solid var(--border2);border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;background:var(--white);color:var(--charcoal3);}
+.pb:hover{border-color:var(--red);color:var(--red);}
+.pb.ap{background:var(--red);color:white;border-color:var(--red);}
+.pb:disabled{opacity:0.4;cursor:default;}
+.btn-sm{padding:5px 11px;background:var(--white);color:var(--charcoal2);border:1.5px solid var(--border2);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;}
+.fn{padding:12px 16px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--charcoal2);border-radius:6px;font-size:12px;color:var(--charcoal3);display:flex;gap:8px;line-height:1.6;margin-top:4px;}
+/* bench bar */
+.bench-bar-bg{width:80px;height:6px;background:var(--border);border-radius:10px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:4px;}
+.bench-bar-fill{height:100%;border-radius:10px;}
+.match-opp{display:inline-flex;align-items:center;gap:3px;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;background:var(--green-bg);color:var(--green);border:1px solid #9AE6B4;margin-right:3px;cursor:pointer;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-brand"><div class="nav-brand-name">RAC <span>PeopleIQ</span></div><div class="nav-brand-sub">Resource Management Platform</div></div>
+  <div class="nav-divider"></div>
+  <div class="nav-links">
+    <a class="nav-link" href="ess.html">My Dashboard</a>
+    <a class="nav-link" href="manager.html">My Team</a>
+    <a class="nav-link" href="my-projects.html">My Projects</a>
+    <a class="nav-link" href="search-talent.html">Search Talent</a>
+    <a class="nav-link" href="demand-pipeline.html">Demand &amp; Pipeline</a>
+    <a class="nav-link" href="analytics.html">Analytics</a>
+    <a class="nav-link active" href="admin-central.html">Admin Central</a>
+    <a class="nav-link" href="hiring.html">Hiring</a>
+    <a class="nav-link" href="reports.html">Reports</a>
+  </div>
+  <div class="nav-right">
+    <div class="coe-logo-wrap"><img src="RA_CoE_Logo.png" alt="RA CoE"></div>
+    <div class="nav-user"><div class="user-avatar">SS</div><div><div class="user-name">Satish Subramanian</div><div class="user-role">Practice Head · SF Practice · SG/RA27042</div></div></div>
+  </div>
+</nav>
+<div class="subnav">
+  <div class="breadcrumb"><a href="ess.html">Home</a> &rsaquo; <a href="admin-central.html">Admin Central</a> &rsaquo; <strong>Bench Management</strong></div>
+  
+</div>
+<div class="main-wrap">
+  <div class="page-title">Bench <span>Management</span></div>
+  <div class="page-subtitle">Consultants with low or zero billable allocation · Bench cost visibility · Proactive demand matching · Apr–Jun 2026</div>
+
+  <!-- Stats -->
+  <div class="sc">
+    <div class="sh"><div class="st">Bench <span>· Financial Impact · Apr–Jun 2026</span></div></div>
+    <div class="stat-strip">
+      <div class="stat-box"><div class="sl">On Bench (≥50% free)</div><div class="sv red">103</div><div style="font-size:11px;color:var(--red);margin-top:4px">Active SF consultants</div></div>
+      <div class="stat-box"><div class="sl">Fully Benched (100%)</div><div class="sv red">88</div><div style="font-size:11px;color:var(--red);margin-top:4px">Zero billable allocation</div></div>
+      <div class="stat-box"><div class="sl">Est. Bench Cost / Month</div><div class="sv amber">SGD 312K</div><div style="font-size:11px;color:var(--amber);margin-top:4px">Direct cost · Apr 2026</div></div>
+      <div class="stat-box"><div class="sl">EBITDA Impact</div><div class="sv red">−SGD 936K</div><div style="font-size:11px;color:var(--red);margin-top:4px">Apr–Jun if unchanged</div></div>
+      <div class="stat-box"><div class="sl">Open Demand Matches</div><div class="sv green">47</div><div style="font-size:11px;color:var(--green);margin-top:4px">Potential fills available</div></div>
+    </div>
+    <div style="padding:10px 20px;background:var(--red-light);border-top:1px solid var(--red-mid);display:flex;align-items:center;gap:10px">
+      <span style="font-size:14px"></span>
+      <div style="font-size:12px;color:var(--red);font-weight:600">SGD 312K/month in bench cost. <span style="font-weight:400;color:var(--charcoal2)">Every unallocated day directly reduces contribution margin. Match bench consultants to open demands immediately.</span></div>
+    </div>
+  </div>
+
+  <!-- Bench table -->
+  <div class="sc">
+    <div class="sh">
+      <div class="st">Bench Consultants <span>· Apr–Jun 2026</span></div>
+      <div style="font-size:12px;color:var(--charcoal3)">Sorted by bench cost impact · Green tags = matching open demands</div>
+    </div>
+    <div class="fb">
+      <input class="fi" style="width:160px" placeholder="Employee name...">
+      <select class="fi"><option>All Locations</option><option>Singapore</option><option>India</option><option>Malaysia</option></select>
+      <select class="fi"><option>All Positions</option><option>Lead Consultant</option><option>Senior Consultant</option><option>Consultant</option><option>Associate Consultant</option></select>
+      <select class="fi"><option>All Skills</option><option>EC Core</option><option>EC Payroll</option><option>Integration</option><option>LMS</option><option>Recruitment</option></select>
+      <select class="fi"><option>Bench Level</option><option>100% Bench</option><option>≥75% Bench</option><option>≥50% Bench</option></select>
+      <select class="fi"><option>Demand Matches</option><option>Has Matches</option><option>No Matches</option></select>
+      <button class="fi-btn">Apply</button><button class="fi-rst">Reset</button>
+    </div>
+    <table class="t">
+      <thead><tr>
+        <th style="width:110px">Employee ID</th>
+        <th>Name</th>
+        <th style="width:90px">Location</th>
+        <th style="width:110px">Position</th>
+        <th style="width:110px">Primary Skill</th>
+        <th style="width:100px">Bench Apr</th>
+        <th style="width:100px">Bench May</th>
+        <th style="width:100px">Bench Jun</th>
+        <th style="width:100px">Bench Cost/Mo</th>
+        <th style="width:160px">Matching Open Demands</th>
+        <th style="width:80px">Action</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><span style="font-family:monospace;font-size:11px;font-weight:700;color:var(--charcoal3);background:#F7FAFC;border:1px solid var(--border2);border-radius:4px;padding:2px 6px">SG/RA27198</span></td>
+          <td><a href="manager.html" style="color:var(--red);text-decoration:none;font-weight:700">Bhavya Nayani ↗</a><div style="font-size:10px;color:var(--charcoal3)">Hire: Oct 2023 · 18 months</div></td>
+          <td> Singapore</td>
+          <td>Lead Consultant</td>
+          <td>EC Core</td>
+          <td><span class="pill pill-full">100% · 21d</span></td>
+          <td><span class="pill pill-full">100% · 19d</span></td>
+          <td><span class="pill pill-full">100% · 22d</span></td>
+          <td style="font-weight:700;color:var(--red)">SGD 31,500</td>
+          <td>
+            <span class="match-opp" title="D202610001.003.002">D001.003.002</span>
+            <span class="match-opp" title="D202610003.002.005">D003.002.005</span>
+          </td>
+          <td><button class="btn-sm" style="font-size:11px;color:var(--blue);border-color:#90CDF4">Match →</button></td>
+        </tr>
+        <tr>
+          <td><span style="font-family:monospace;font-size:11px;font-weight:700;color:var(--charcoal3);background:#F7FAFC;border:1px solid var(--border2);border-radius:4px;padding:2px 6px">SG/RA27201</span></td>
+          <td><a href="manager.html" style="color:var(--red);text-decoration:none;font-weight:700">Poonitha d/o Palanimutu ↗</a><div style="font-size:10px;color:var(--charcoal3)">Hire: Jan 2023 · 27 months</div></td>
+          <td> Singapore</td>
+          <td>Lead Consultant</td>
+          <td>EC Core</td>
+          <td><span class="pill pill-full">100% · 21d</span></td>
+          <td><span class="pill pill-full">100% · 19d</span></td>
+          <td><span class="pill pill-full">100% · 22d</span></td>
+          <td style="font-weight:700;color:var(--red)">SGD 31,500</td>
+          <td>
+            <span class="match-opp">D001.003.002</span>
+            <span class="match-opp">D005.001.003</span>
+          </td>
+          <td><button class="btn-sm" style="font-size:11px;color:var(--blue);border-color:#90CDF4">Match →</button></td>
+        </tr>
+        <tr>
+          <td><span style="font-family:monospace;font-size:11px;font-weight:700;color:var(--charcoal3);background:#F7FAFC;border:1px solid var(--border2);border-radius:4px;padding:2px 6px">IN/RA27302</span></td>
+          <td><a href="manager.html" style="color:var(--red);text-decoration:none;font-weight:700">Ali Kazmi ↗</a><div style="font-size:10px;color:var(--charcoal3)">Hire: Mar 2023 · 25 months</div></td>
+          <td> India</td>
+          <td>Consultant</td>
+          <td>EC Core &amp; Time</td>
+          <td><span class="pill pill-full">100% · 21d</span></td>
+          <td><span class="pill pill-full">100% · 19d</span></td>
+          <td><span class="pill pill-full">100% · 22d</span></td>
+          <td style="font-weight:700;color:var(--amber)">SGD 6,300</td>
+          <td>
+            <span class="match-opp">D001.003.003</span>
+          </td>
+          <td><button class="btn-sm" style="font-size:11px;color:var(--blue);border-color:#90CDF4">Match →</button></td>
+        </tr>
+        <tr>
+          <td><span style="font-family:monospace;font-size:11px;font-weight:700;color:var(--charcoal3);background:#F7FAFC;border:1px solid var(--border2);border-radius:4px;padding:2px 6px">IN/RA27399</span></td>
+          <td><a href="manager.html" style="color:var(--red);text-decoration:none;font-weight:700">Abhisek Sarangi ↗</a><div style="font-size:10px;color:var(--charcoal3)">Hire: Sep 2025 · 7 months</div></td>
+          <td> India</td>
+          <td>Senior Consultant</td>
+          <td>Compensation</td>
+          <td><span class="pill pill-full">100% · 21d</span></td>
+          <td><span class="pill pill-full">100% · 19d</span></td>
+          <td><span class="pill pill-full">100% · 22d</span></td>
+          <td style="font-weight:700;color:var(--amber)">SGD 11,025</td>
+          <td><span style="font-size:11px;color:var(--charcoal3)">No active demand match</span></td>
+          <td><button class="btn-sm" style="font-size:11px">Search →</button></td>
+        </tr>
+        <tr>
+          <td><span style="font-family:monospace;font-size:11px;font-weight:700;color:var(--charcoal3);background:#F7FAFC;border:1px solid var(--border2);border-radius:4px;padding:2px 6px">SG/IC27109</span></td>
+          <td><a href="manager.html" style="color:var(--red);text-decoration:none;font-weight:700">Aireen Mateo ↗</a><div style="font-size:10px;color:var(--charcoal3)">Hire: May 2012 · 168 months</div></td>
+          <td> Philippines</td>
+          <td>Lead Consultant</td>
+          <td>EC Payroll</td>
+          <td><span class="pill pill-full">100% · 21d</span></td>
+          <td><span class="pill pill-full">100% · 19d</span></td>
+          <td><span class="pill pill-full">100% · 22d</span></td>
+          <td style="font-weight:700;color:var(--red)">SGD 31,500</td>
+          <td>
+            <span class="match-opp">D004.001.003</span>
+          </td>
+          <td><button class="btn-sm" style="font-size:11px;color:var(--blue);border-color:#90CDF4">Match →</button></td>
+        </tr>
+        <tr>
+          <td><span style="font-family:monospace;font-size:11px;font-weight:700;color:var(--charcoal3);background:#F7FAFC;border:1px solid var(--border2);border-radius:4px;padding:2px 6px">SG/RA27174</span></td>
+          <td><a href="manager.html" style="color:var(--red);text-decoration:none;font-weight:700">William Tham Tat Loon ↗</a><div style="font-size:10px;color:var(--charcoal3)">Hire: May 2023 · 23 months</div></td>
+          <td> Singapore</td>
+          <td>Senior Consultant</td>
+          <td>EC Core</td>
+          <td><span class="pill pill-hi">52% · 11d free</span></td>
+          <td><span class="pill pill-full">100% · 19d</span></td>
+          <td><span class="pill pill-full">100% · 22d</span></td>
+          <td style="font-weight:700;color:var(--amber)">SGD 16,380</td>
+          <td>
+            <span class="match-opp">D001.003.002</span>
+          </td>
+          <td><button class="btn-sm" style="font-size:11px;color:var(--blue);border-color:#90CDF4">Match →</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pgn">
+      <div class="pgn-info">Showing 1–6 of 103 bench consultants · Total bench cost Apr: SGD 312K</div>
+      <div class="pgn-ctrl"><button class="pb" disabled>« Prev</button><button class="pb ap">1</button><button class="pb">2</button><button class="pb">3</button><span style="padding:0 4px;color:var(--charcoal3)">...</span><button class="pb">18</button><button class="pb">Next »</button></div>
+    </div>
+  </div>
+  <div class="fn"><span></span><span><strong>Bench cost</strong> = estimated daily rate × unallocated days. Singapore Lead Consultant ~SGD 1,500/day. India Consultant ~SGD 300/day. <strong>Matching open demands</strong> are pulled from Demand Management — click a tag to go directly to that demand row and shortlist this consultant. Every bench day converted to billable allocation improves contribution margin and EBITDA directly.</span></div>
+</div>
+</body>
+</html>
